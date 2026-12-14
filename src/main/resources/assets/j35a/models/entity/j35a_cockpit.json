@@ -1,0 +1,19 @@
+{
+  "note": "Original filming rig; model-space coordinates, not a reconstruction of real avionics.",
+  "heading_display": [0, 0.845, 5.211],
+  "standby_display": [0, 0.373, 5.202],
+  "standby_tilt_degrees": 33.69,
+  "stick_pivot": [-0.3188, 0.51, 4.73],
+  "stick_grip": [-0.3188, 0.72, 4.71],
+  "throttle_pivot": [0.3188, 0.52, 4.72],
+  "throttle_grip": [0.3188, 0.68, 4.72],
+  "shoulder_port": [0.184, 0.77, 4.48],
+  "shoulder_starboard": [-0.184, 0.77, 4.48],
+  "wrist_port": [0.3188, 0.68, 4.645],
+  "wrist_starboard": [-0.3188, 0.675, 4.665],
+  "elbow_pole": [0, -0.6, -1],
+  "upper_arm": 0.235,
+  "forearm": 0.245,
+  "stick_angle": 0.20,
+  "throttle_angle": 0.5
+}

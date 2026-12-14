@@ -1,0 +1,16 @@
+{
+  "revision": "lower-rail-slanted-rear-v89",
+  "nose_baseline": "filming.85",
+  "nose_skin_deformation": false,
+  "aperture_deformation": true,
+  "scope": "upper cockpit shoulder only, behind the unchanged windshield nose junction",
+  "changed_vertices": 5576,
+  "maximum_shift": 0.09728345006597583,
+  "local_z_interval": [
+    3.85,
+    6.64
+  ],
+  "upper_skin_only": true,
+  "topology_unchanged": true,
+  "planform_unchanged": true
+}

@@ -1,0 +1,27 @@
+{
+  "revision": "fixed-rim-local-fairing-v97",
+  "changed_vertices": 4605,
+  "maximum_displacement": 0.013996941326920604,
+  "fixed_feature_vertices": 11139,
+  "edited_normal_corners": 51457,
+  "maximum_normal_angle": 58.23032265131614,
+  "fits": [
+    {
+      "family": 0,
+      "fitted_vertices": 2846
+    },
+    {
+      "family": 1,
+      "fitted_vertices": 1835
+    }
+  ],
+  "guarded_triangle_vertices": 8,
+  "topology_unchanged": true,
+  "inlet_objects_unchanged": true,
+  "roof_geometry_unchanged": true,
+  "triangles": 205448,
+  "parts": 422,
+  "changed_obj_blocks": [
+    1
+  ]
+}

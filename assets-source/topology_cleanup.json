@@ -1,0 +1,1862 @@
+[
+  {
+    "name": "fuselage_blended",
+    "vertices": 49265,
+    "triangles": 97698,
+    "rotated_edges": 7014,
+    "cut_ears": {
+      "repaired": 2,
+      "maximum_ear_altitude": 1.986874659969502e-09
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wheelwell_nose_port",
+    "vertices": 691,
+    "triangles": 1278,
+    "rotated_edges": 12,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "bay_cover_nose_port",
+    "vertices": 615,
+    "triangles": 1128,
+    "rotated_edges": 12,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wheelwell_nose_starboard",
+    "vertices": 691,
+    "triangles": 1278,
+    "rotated_edges": 10,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "bay_cover_nose_starboard",
+    "vertices": 615,
+    "triangles": 1128,
+    "rotated_edges": 8,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wheelwell_main_port",
+    "vertices": 527,
+    "triangles": 937,
+    "rotated_edges": 120,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "bay_cover_main_port",
+    "vertices": 412,
+    "triangles": 707,
+    "rotated_edges": 27,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wheelwell_main_starboard",
+    "vertices": 527,
+    "triangles": 937,
+    "rotated_edges": 114,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "bay_cover_main_starboard",
+    "vertices": 412,
+    "triangles": 707,
+    "rotated_edges": 15,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "fin_port",
+    "vertices": 2010,
+    "triangles": 4016,
+    "rotated_edges": 967,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "rudder_port",
+    "vertices": 480,
+    "triangles": 956,
+    "rotated_edges": 203,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "tailplane_port",
+    "vertices": 2204,
+    "triangles": 4404,
+    "rotated_edges": 630,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "fin_starboard",
+    "vertices": 2010,
+    "triangles": 4016,
+    "rotated_edges": 967,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "rudder_starboard",
+    "vertices": 480,
+    "triangles": 956,
+    "rotated_edges": 203,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "tailplane_starboard",
+    "vertices": 2204,
+    "triangles": 4404,
+    "rotated_edges": 630,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "aileron_port",
+    "vertices": 962,
+    "triangles": 1920,
+    "rotated_edges": 1,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "exhaust_depth_port",
+    "vertices": 96,
+    "triangles": 188,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_0",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_1",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_2",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_3",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_4",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_5",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_6",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_7",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_8",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_9",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_10",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_11",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_12",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_13",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_14",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_15",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_16",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_17",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_18",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_19",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_20",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_21",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_22",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_port_23",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "exhaust_inner_port",
+    "vertices": 1680,
+    "triangles": 2496,
+    "rotated_edges": 72,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nav_port_lens",
+    "vertices": 49,
+    "triangles": 94,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_upper",
+    "vertices": 80,
+    "triangles": 156,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_strut",
+    "vertices": 80,
+    "triangles": 156,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_piston",
+    "vertices": 128,
+    "triangles": 252,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_brace_port_upper",
+    "vertices": 120,
+    "triangles": 236,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_brace_port_lower",
+    "vertices": 120,
+    "triangles": 236,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_axle",
+    "vertices": 64,
+    "triangles": 124,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_wheel",
+    "vertices": 1008,
+    "triangles": 2016,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_hub",
+    "vertices": 768,
+    "triangles": 1536,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_brake_line_0",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_port_brake_line_1",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_torque_port_upper",
+    "vertices": 50,
+    "triangles": 96,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_torque_port_lower",
+    "vertices": 50,
+    "triangles": 96,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wing_fairing_port_0",
+    "vertices": 105,
+    "triangles": 206,
+    "rotated_edges": 1,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "aileron_port_fairing_0",
+    "vertices": 220,
+    "triangles": 436,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wing_fairing_port_1",
+    "vertices": 105,
+    "triangles": 206,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "aileron_port_fairing_1",
+    "vertices": 217,
+    "triangles": 430,
+    "rotated_edges": 4,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "aileron_starboard",
+    "vertices": 962,
+    "triangles": 1920,
+    "rotated_edges": 1,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "exhaust_depth_starboard",
+    "vertices": 96,
+    "triangles": 188,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_0",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_1",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_2",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_3",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_4",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_5",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_6",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_7",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_8",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_9",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_10",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_11",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_12",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_13",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_14",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_15",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_16",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_17",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_18",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_19",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_20",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_21",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_22",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nozzle_starboard_23",
+    "vertices": 70,
+    "triangles": 104,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "exhaust_inner_starboard",
+    "vertices": 1680,
+    "triangles": 2496,
+    "rotated_edges": 72,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "nav_starboard_lens",
+    "vertices": 49,
+    "triangles": 94,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_upper",
+    "vertices": 80,
+    "triangles": 156,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_strut",
+    "vertices": 80,
+    "triangles": 156,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_piston",
+    "vertices": 128,
+    "triangles": 252,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_brace_starboard_upper",
+    "vertices": 120,
+    "triangles": 236,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_brace_starboard_lower",
+    "vertices": 120,
+    "triangles": 236,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_axle",
+    "vertices": 64,
+    "triangles": 124,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_wheel",
+    "vertices": 1008,
+    "triangles": 2016,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_hub",
+    "vertices": 768,
+    "triangles": 1536,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_brake_line_0",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_starboard_brake_line_1",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_torque_starboard_upper",
+    "vertices": 50,
+    "triangles": 96,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_torque_starboard_lower",
+    "vertices": 50,
+    "triangles": 96,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wing_fairing_starboard_0",
+    "vertices": 105,
+    "triangles": 206,
+    "rotated_edges": 1,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "aileron_starboard_fairing_0",
+    "vertices": 220,
+    "triangles": 436,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "wing_fairing_starboard_1",
+    "vertices": 105,
+    "triangles": 206,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "aileron_starboard_fairing_1",
+    "vertices": 217,
+    "triangles": 430,
+    "rotated_edges": 4,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_strut",
+    "vertices": 192,
+    "triangles": 380,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_brace_nose_upper",
+    "vertices": 156,
+    "triangles": 308,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_brace_nose_lower",
+    "vertices": 156,
+    "triangles": 308,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_piston",
+    "vertices": 176,
+    "triangles": 348,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_torque_nose_upper",
+    "vertices": 70,
+    "triangles": 136,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_torque_nose_lower",
+    "vertices": 70,
+    "triangles": 136,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_axle_bridge",
+    "vertices": 84,
+    "triangles": 164,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_axle_fork_-1",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_axle_fork_1",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_wheel",
+    "vertices": 1008,
+    "triangles": 2016,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_hub",
+    "vertices": 768,
+    "triangles": 1536,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_light_-1_bezel",
+    "vertices": 96,
+    "triangles": 192,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_light_-1_lens",
+    "vertices": 73,
+    "triangles": 120,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_light_1_bezel",
+    "vertices": 96,
+    "triangles": 192,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "gear_nose_light_1_lens",
+    "vertices": 73,
+    "triangles": 120,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "windscreen_glass",
+    "vertices": 821,
+    "triangles": 1560,
+    "rotated_edges": 32,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_glass",
+    "vertices": 1435,
+    "triangles": 2720,
+    "rotated_edges": 48,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "hud_support_-1",
+    "vertices": 64,
+    "triangles": 124,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "hud_support_1",
+    "vertices": 64,
+    "triangles": 124,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_torso",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_helmet",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 32,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_visor",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 4,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_mask",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "cockpit_stick_shaft",
+    "vertices": 72,
+    "triangles": 140,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "cockpit_throttle_lever",
+    "vertices": 50,
+    "triangles": 96,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_upper_port_shoulder",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_forearm_port_elbow",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_hand_port_palm",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 16,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_hand_port_thumb",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_upper_starboard_shoulder",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_forearm_starboard_elbow",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_hand_starboard_palm",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 16,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "pilot_hand_starboard_thumb",
+    "vertices": 266,
+    "triangles": 528,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "seat_cushion",
+    "vertices": 48,
+    "triangles": 92,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "seat_cushion_piping_-1",
+    "vertices": 48,
+    "triangles": 92,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "seat_cushion_piping_1",
+    "vertices": 48,
+    "triangles": 92,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "windscreen_bow",
+    "vertices": 328,
+    "triangles": 652,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_bow_seal",
+    "vertices": 328,
+    "triangles": 652,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "windscreen_sill_port",
+    "vertices": 85,
+    "triangles": 83,
+    "rotated_edges": 3,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "windscreen_sill_glass_seal_port",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "cockpit_seal_windscreen_sill_port",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_frame_port",
+    "vertices": 85,
+    "triangles": 83,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_frame_glass_seal_port",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "cockpit_seal_canopy_frame_port",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "windscreen_sill_starboard",
+    "vertices": 85,
+    "triangles": 83,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "windscreen_sill_glass_seal_starboard",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "cockpit_seal_windscreen_sill_starboard",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_frame_starboard",
+    "vertices": 85,
+    "triangles": 83,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_frame_glass_seal_starboard",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 0,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "cockpit_seal_canopy_frame_starboard",
+    "vertices": 344,
+    "triangles": 684,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_aft",
+    "vertices": 451,
+    "triangles": 800,
+    "rotated_edges": 33,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  },
+  {
+    "name": "canopy_aft_seal",
+    "vertices": 328,
+    "triangles": 652,
+    "rotated_edges": 2,
+    "cut_ears": {
+      "repaired": 0,
+      "maximum_ear_altitude": 0.0
+    },
+    "corner_normals_preserved": true,
+    "maximum_local_shading_turn_degrees": 0.3
+  }
+]

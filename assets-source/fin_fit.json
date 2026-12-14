@@ -1,0 +1,15 @@
+{
+  "revision": "balanced-fin-outline-and-root-v101",
+  "vertices": {
+    "fin_port": 2010,
+    "rudder_port": 480,
+    "fin_starboard": 2010,
+    "rudder_starboard": 480
+  },
+  "foot_shift": 0.068,
+  "tip_shift": 0.116,
+  "flare": 0.18,
+  "side_projection_locked": true,
+  "uv_locked": true,
+  "control_range_unchanged": true
+}

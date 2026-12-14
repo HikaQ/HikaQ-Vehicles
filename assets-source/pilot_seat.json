@@ -1,0 +1,50 @@
+{
+  "seat_shell": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.0
+  },
+  "seat_back_pad": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.0
+  },
+  "seat_headrest_pad_-1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.10984630601715871
+  },
+  "seat_headrest_shell_-1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.1093942645935053
+  },
+  "seat_back_piping_-1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.0
+  },
+  "seat_headrest_pad_1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.10984630601715871
+  },
+  "seat_headrest_shell_1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.1093942645935053
+  },
+  "seat_back_piping_1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.0
+  },
+  "harness_stowed_shoulder_-1": {
+    "max_rearward": 0.10947136833836182,
+    "min_rearward": 0.0
+  },
+  "seat_belt_anchor_-1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.10565842382290418
+  },
+  "harness_stowed_shoulder_1": {
+    "max_rearward": 0.10947136833836182,
+    "min_rearward": 0.0
+  },
+  "seat_belt_anchor_1": {
+    "max_rearward": 0.11,
+    "min_rearward": 0.10565842382290418
+  }
+}

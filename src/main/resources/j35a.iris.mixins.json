@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "package": "com.example.j35a.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["IrisProgramSourceMixin"],
+  "injectors": {"defaultRequire": 0}
+}

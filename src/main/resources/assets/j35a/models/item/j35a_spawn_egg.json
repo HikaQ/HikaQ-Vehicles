@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "j35a:item/j35a_spawn_egg"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [0, -50, 10],
+      "translation": [-0.85, 4.5, 0.5],
+      "scale": [0.36, 0.36, 0.36]
+    }
+  }
+}

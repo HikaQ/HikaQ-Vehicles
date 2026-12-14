@@ -1,0 +1,217 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'maven-publish'
+}
+
+repositories {
+	// Maven Central mirror that is reachable from this network.
+	maven { url = 'https://repo1.maven.org/maven2/' }
+	mavenCentral()
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	runs {
+		client {
+			runDir 'run-1.21.1'
+			if (project.hasProperty('preview')) {
+				vmArg '-Dj35a.preview=true'
+				programArg '--quickPlaySingleplayer'
+				programArg 'J35A-Filming'
+			}
+		}
+	}
+
+	mods {
+		"j35a" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Fabric API is a required runtime dependency.
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+}
+
+sourceSets.test.java.srcDirs = ['tests']
+tasks.register('flightChecks', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'FlightControllerChecks'
+}
+tasks.named('check') { dependsOn 'flightChecks' }
+tasks.register('shaderCompatibilityChecks', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'ShaderCompatibilityChecks'
+}
+tasks.named('check') { dependsOn 'shaderCompatibilityChecks' }
+tasks.register('flightEffectChecks', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'FlightEffectChecks'
+}
+tasks.named('check') { dependsOn 'flightEffectChecks' }
+tasks.register('meshTangentChecks', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'MeshTangentChecks'
+}
+tasks.named('check') { dependsOn 'meshTangentChecks' }
+
+tasks.register('glazingChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'GlazingMeshChecks'
+    args layout.projectDirectory.file('src/main/resources/assets/j35a/models/entity/j35a_airframe.obj').asFile.absolutePath
+}
+tasks.named('check') { dependsOn 'glazingChecks' }
+
+tasks.register('encodedVertexChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'EncodedVertexIndexChecks'
+}
+tasks.named('check') { dependsOn 'encodedVertexChecks' }
+tasks.register('airframeCameraChecks', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'AirframeCameraChecks'
+}
+tasks.named('check') { dependsOn 'airframeCameraChecks' }
+tasks.register('flightPositionChecks', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'FlightPositionChecks'
+}
+tasks.named('check') { dependsOn 'flightPositionChecks' }
+tasks.register('replayEntityDataChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ReplayEntityDataChecks'
+}
+tasks.named('check') { dependsOn 'replayEntityDataChecks' }
+tasks.register('replayGearChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ReplayGearAnimationChecks'
+}
+tasks.named('check') { dependsOn 'replayGearChecks' }
+tasks.register('recordedGearChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'RecordedGearTrackChecks'
+}
+tasks.named('check') { dependsOn 'recordedGearChecks' }
+
+tasks.register('recordedAnimationChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'RecordedAnimationChecks'
+}
+tasks.named('check') { dependsOn 'recordedAnimationChecks' }
+tasks.register('recordedVisualChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'RecordedVisualChecks'
+}
+tasks.named('check') { dependsOn 'recordedVisualChecks' }
+
+tasks.register('landingGearChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'LandingGearChecks'
+    args layout.projectDirectory.file('.tmp/mechanics-v54/poses.json').asFile.absolutePath
+}
+tasks.named('check') { dependsOn 'landingGearChecks' }
+tasks.register('mechanicsChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'AircraftMechanicsChecks'
+}
+tasks.named('check') { dependsOn 'mechanicsChecks' }
+tasks.register('cockpitChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'CockpitPoseChecks'
+    args layout.projectDirectory.file('.tmp/cockpit-v55/rig-poses.json').asFile.absolutePath
+}
+tasks.named('check') { dependsOn 'cockpitChecks' }
+tasks.register('playerPilotChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'PlayerPilotChecks'
+    args layout.projectDirectory.file('.tmp/pilot-motion-v57/rig-poses.json').asFile.absolutePath
+    args layout.buildDirectory.file('reports/pilot-head-poses.json').get().asFile.absolutePath
+}
+tasks.named('check') { dependsOn 'playerPilotChecks' }
+tasks.register('pilotAppearanceChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'PilotAppearanceChecks'
+}
+tasks.named('check') { dependsOn 'pilotAppearanceChecks' }
+// Regression checks have an executable main and deliberately do not use a JUnit runner.
+tasks.named('test') { failOnNoDiscoveredTests = false }
+tasks.register('aircraftLightChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'AircraftLightChecks'
+}
+tasks.named('check') { dependsOn 'aircraftLightChecks' }
+
+java {
+	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+	// if it is present.
+	// If you remove this line, sources will not be generated.
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// configure the maven publication
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+
+	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
+	repositories {
+		// Add repositories to publish to here.
+		// Notice: This block does NOT have the same function as the block in the top level.
+		// The repositories here will be used for publishing your artifact, not for
+		// retrieving dependencies.
+	}
+}

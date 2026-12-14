@@ -1,0 +1,56 @@
+{
+  "changed_vertices": 17158,
+  "maximum_height_change_model_units": 0.05836311550740286,
+  "planform_unchanged": true,
+  "fixed_junction_vertices": 940,
+  "removed_polygons": 17802,
+  "added_triangles": 35956,
+  "aft_fit_v84": {
+    "collar_vertices": 2656,
+    "collar_max_shift": 0.09711557634073624,
+    "saddle_vertices": 1660,
+    "saddle_max_shift": 0.09267840268964808,
+    "planform_unchanged": true
+  },
+  "intake_roof_v92": {
+    "revision": "outboard-descending-roof-v92",
+    "changed_vertices": 1626,
+    "maximum_height_change": 0.23034072736851846,
+    "old_roof_corner_heights": [
+      0.3145191465826099,
+      0.34299999475479126,
+      0.30364999175071716
+    ],
+    "target_plane": [
+      -0.3857314916618766,
+      -0.13553303934069522,
+      1.2212125423723188
+    ],
+    "planform_unchanged": true,
+    "opening_boundaries_fixed": true,
+    "topology_unchanged": true,
+    "affected_bounds": {
+      "x": [
+        -1.757777452468872,
+        1.757777452468872
+      ],
+      "y": [
+        0.06915990776693418,
+        0.545642979051446
+      ],
+      "z": [
+        2.4523603916168213,
+        4.4250078201293945
+      ]
+    },
+    "normal_guard": {
+      "corrected_corners": 0,
+      "scope": "edited inlet roof only"
+    }
+  },
+  "intake_join_v93": {
+    "removed_polygons": 634,
+    "added_triangles": 1018,
+    "opening_and_outer_boundary_fixed": true
+  }
+}

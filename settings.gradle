@@ -1,0 +1,22 @@
+pluginManagement {
+	resolutionStrategy {
+		eachPlugin {
+			// Resolve the pinned Loom implementation without a moving snapshot marker.
+			if (requested.id.id == 'net.fabricmc.fabric-loom-remap') {
+				useModule("net.fabricmc:fabric-loom:${requested.version}")
+			}
+		}
+	}
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven { url = 'https://repo1.maven.org/maven2/' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+// Should match your modid
+rootProject.name = 'j35a'

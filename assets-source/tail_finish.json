@@ -1,0 +1,17 @@
+{
+  "revision": "registered-aft-colour-break-and-tail-root-v100",
+  "body": {
+    "moved": 11512,
+    "min_area_ratio": 0.12107845264336164,
+    "min_jacobian": 0.364402936936041,
+    "corner_adjustments": 0
+  },
+  "panels": 148,
+  "petal_min_area_ratio": 0.9398723770419312,
+  "petal_min_jacobian": 1.0000000000002247,
+  "root_y_delta": -0.106,
+  "planform_locked": true,
+  "texture_coordinates_locked": true,
+  "tooth_edges_locked": true,
+  "unchanged_effect_anchors": true
+}

@@ -1,0 +1,39 @@
+{
+  "revision": "fixed-outline-wing-aft-fairing-v98",
+  "changed_vertices": 14492,
+  "maximum_displacement": 0.02128378092482764,
+  "fixed_feature_vertices": 33838,
+  "displacement_scale": 0.6,
+  "edited_normal_corners": 108378,
+  "maximum_normal_angle": 62.63100545263279,
+  "fits": [
+    {
+      "family": 0,
+      "fitted_vertices": 9948
+    },
+    {
+      "family": 1,
+      "fitted_vertices": 5302
+    }
+  ],
+  "guarded_triangle_vertices": 522,
+  "topology_unchanged": true,
+  "inlet_objects_unchanged": true,
+  "roof_geometry_unchanged": true,
+  "attachment_seating_points": 912,
+  "protected_attachments": {
+    "bay_cover_main_port": 279,
+    "bay_cover_main_starboard": 279,
+    "fin_port": 72,
+    "fin_starboard": 72,
+    "wing_fairing_port_0": 105,
+    "wing_fairing_starboard_0": 105
+  },
+  "control_socket_fixed": true,
+  "forebody_and_intakes_fixed": true,
+  "triangles": 205448,
+  "parts": 422,
+  "changed_obj_blocks": [
+    1
+  ]
+}

@@ -1,0 +1,10 @@
+*               text=auto eol=lf
+/gradlew        text eol=lf
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+# Keep the bytes of packaged game resources identical after checkout.
+src/**/resources/** -text whitespace=cr-at-eol
+*.jar           binary
+*.blend         binary
+*.obj           binary
+*.png           binary

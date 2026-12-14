@@ -1,0 +1,220 @@
+newmtl skin
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/skin
+
+newmtl skin_side
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/skin_side
+
+newmtl skin_belly
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/skin_belly
+
+newmtl skin_plain
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/skin_plain
+
+newmtl fin
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/fin
+
+newmtl fin_reverse
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/fin_reverse
+
+newmtl fin_inner
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/fin_inner
+
+newmtl radome
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/radome
+
+newmtl edge
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/edge
+
+newmtl panel
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/panel
+
+newmtl marking
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/marking
+
+newmtl rubber
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/rubber
+
+newmtl dark
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/dark
+
+newmtl tire
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/tire
+
+newmtl wheel_paint
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/wheel_paint
+
+newmtl wheel_metal
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/wheel_metal
+
+newmtl bay_liner
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/bay_liner
+
+newmtl seat_fabric
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/seat_fabric
+
+newmtl webbing
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/webbing
+
+newmtl stitch
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/stitch
+
+newmtl intake_black
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/intake_black
+
+newmtl intake_wall
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/intake_wall
+
+newmtl metal
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/metal
+
+newmtl gear_paint
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/gear_paint
+
+newmtl landing_light
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/landing_light
+
+newmtl exhaust
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/exhaust
+
+newmtl landing_light_off
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/landing_light_off
+
+newmtl red_off
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/red_off
+
+newmtl green_off
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/green_off
+
+newmtl petal
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/petal
+
+newmtl glass
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/glass
+
+newmtl hud_glass
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/hud_glass
+
+newmtl display
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/display
+
+newmtl suit
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/suit
+
+newmtl helmet
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/helmet
+
+newmtl visor
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/visor
+
+newmtl hud
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/hud
+
+newmtl red
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/red
+
+newmtl green
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/green
+
+newmtl fire
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/fire
+
+newmtl fire_core
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/fire_core
+
+newmtl bay_main_skin
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/bay_main_skin
+
+newmtl bay_nose_skin
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/bay_nose_skin
+
+newmtl cockpit_trim
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/cockpit_trim
+

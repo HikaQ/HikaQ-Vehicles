@@ -1,0 +1,82 @@
+{
+  "revision": "whole-topology-v44",
+  "gear_revision": "longitudinal-linkage-v53",
+  "gear_finish_revision": "gear-close-v106",
+  "mechanical_revision": "rolling-steering-suspension-nozzles-v54",
+  "cockpit_revision": "articulated-hotas-v55",
+  "cockpit_detail_revision": "satin-display-trim-v112",
+  "pilot_pose_revision": "fixed-neck-seat-clearance-v70",
+  "exterior_detail_revision": "wheel-bay-nozzle-v60",
+  "nozzle_revision": "longitudinal-petal-crown-v83",
+  "glazing_revision": "transverse-glass-and-rim-v90",
+  "forebody_revision": "photo-guided-cheek-volume-v83",
+  "inlet_revision": "continuous-bottom-inboard-corner-v96",
+  "cowl_revision": "fixed-rim-local-fairing-v97",
+  "inlet_finish_revision": "lip-locked-cheek-and-chevron-v99",
+  "tail_finish_revision": "registered-aft-colour-break-and-tail-root-v100",
+  "fin_fit_revision": "balanced-fin-outline-and-root-v101",
+  "upper_rim_revision": "upper-grey-rim-v102",
+  "aft_skin_revision": "fixed-outline-wing-aft-fairing-v98",
+  "aft_exterior_revision": "seated-petal-root-wing-saddle-v84",
+  "control_seam_revision": "rim-sample-tessellation-v85",
+  "nozzle_visual_fit": {
+    "petals_per_engine": 24,
+    "tooth_depth": 0.11,
+    "exact_airframe_count_verified": false
+  },
+  "lights_revision": "lamp-fixtures-v61",
+  "paint_revision": "panel-tones-v104",
+  "junction_revision": "forebody-rail-collar-v65",
+  "control_detail_revision": "moving-fairing-root-clearance-v66",
+  "bay_skin_revision": "preserved-door-corner-normals-v67",
+  "bay_seam_revision": "moving-door-perimeters-v68",
+  "reference": "j35-3view.png",
+  "layout": "integrated",
+  "wing_outline": [
+    [
+      1.85,
+      1.45
+    ],
+    [
+      1.98,
+      0.4
+    ],
+    [
+      6.13,
+      -2.9
+    ],
+    [
+      6.13,
+      -3.67
+    ],
+    [
+      5.4,
+      -4.2
+    ],
+    [
+      2.0,
+      -4.95
+    ],
+    [
+      1.85,
+      -5.05
+    ]
+  ],
+  "units": "model units",
+  "axes": "+Z forward, +Y up, +X port",
+  "triangles": 218900,
+  "parts": 505,
+  "pilot_eye": [
+    0,
+    1.01,
+    4.5
+  ],
+  "canopy_hinge": [
+    0,
+    1.19,
+    3.9
+  ],
+  "gear_ground": -2.19,
+  "cabin_finish_revision": "recessed-footwell-and-grip-trim-v113",
+  "surface_finish_revision": "cheek-lighting-and-recessed-reveals-v139"
+}

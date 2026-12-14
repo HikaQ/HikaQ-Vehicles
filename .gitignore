@@ -1,0 +1,48 @@
+# Gradle and Java
+.gradle/
+build/
+out/
+classes/
+libs/*.jar
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# IDE and operating system files
+*.launch
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+*.DS_Store
+Thumbs.db
+
+# Game instances, generated reports and release archives
+run/
+run-*/
+/config/
+/logs/
+/output/
+*.log
+.tmp/
+.tools/
+artifacts/
+release/
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+
+# Keep the editable scene and the OBJ used by the renderer and tests.
+assets-source/*.blend
+!assets-source/j35a.blend
+assets-source/*.blend[0-9]*
+src/main/resources/assets/j35a/models/entity/*.obj
+!src/main/resources/assets/j35a/models/entity/j35a_airframe.obj

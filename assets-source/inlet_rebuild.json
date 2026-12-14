@@ -1,0 +1,55 @@
+{
+  "changed_objects": [
+    "intake_rim_port",
+    "intake_blank_port",
+    "intake_rim_starboard",
+    "intake_blank_starboard"
+  ],
+  "unchanged_body_and_roof": true,
+  "triangles": 205448,
+  "parts": 422,
+  "inner_reference": "filming.92 black contour, translated without scaling or shearing",
+  "reference_throat": [
+    [
+      0.6403857469558716,
+      -0.5005139708518982,
+      2.9779205322265625
+    ],
+    [
+      1.0426331758499146,
+      0.2973099946975708,
+      3.4052979946136475
+    ],
+    [
+      1.419487476348877,
+      0.11836999654769897,
+      3.653026580810547
+    ],
+    [
+      0.9418692588806152,
+      -0.6436660289764404,
+      3.176103353500366
+    ]
+  ],
+  "mean_recess": 0.2,
+  "baseline_blend_sha256": "145c0759f42309863ca4428fe1c494ba8706d2aa72b7665f0965ca36df775560",
+  "baseline_obj_sha256": "54a435355c51ca5adc6f7f0fd813d12a7a42ef645df968a9b66626094c2ec637",
+  "meshes": {
+    "intake_rim_port": {
+      "before_triangles": 3066,
+      "after_triangles": 2459
+    },
+    "intake_blank_port": {
+      "before_triangles": 499,
+      "after_triangles": 498
+    },
+    "intake_rim_starboard": {
+      "before_triangles": 3066,
+      "after_triangles": 2459
+    },
+    "intake_blank_starboard": {
+      "before_triangles": 499,
+      "after_triangles": 498
+    }
+  }
+}

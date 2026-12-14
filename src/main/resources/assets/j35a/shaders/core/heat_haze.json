@@ -1,0 +1,14 @@
+{
+  "vertex": "j35a:heat_haze",
+  "fragment": "j35a:heat_haze",
+  "samplers": [{"name":"Sampler0"},{"name":"Sampler1"}],
+  "attributes": ["Position"],
+  "uniforms": [
+    {"name":"ClipToLocal","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"Screen","type":"float","count":4,"values":[1,1,0,0]},
+    {"name":"Region","type":"float","count":2,"values":[1,1]},
+    {"name":"Eye","type":"float","count":3,"values":[0,0,0]},
+    {"name":"Outlets","type":"float","count":4,"values":[0,0,0,0.746]},
+    {"name":"Flow","type":"float","count":4,"values":[0,0,0,0]}
+  ]
+}

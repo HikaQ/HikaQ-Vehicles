@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.j35a.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PlayerListMixin"],
+  "injectors": {"defaultRequire": 1}
+}

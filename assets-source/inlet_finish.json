@@ -1,0 +1,16 @@
+{
+  "revision": "lip-locked-cheek-and-chevron-v99",
+  "moved_vertices": 2756,
+  "fixed_boundary_vertices": 39075,
+  "chart_faces": 2099,
+  "max_displacement": 0.06892333969690914,
+  "min_triangle_cosine": 0.8629331431548039,
+  "min_relative_area": 0.764937471702552,
+  "topology_unchanged": true,
+  "opening_and_lip_unchanged": true,
+  "objects": {
+    "fuselage_blended": 1,
+    "intake_rim_port": 10,
+    "intake_rim_starboard": 12
+  }
+}

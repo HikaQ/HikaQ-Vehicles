@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.j35a.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["CameraMixin", "CockpitGuiMixin", "CockpitHandMixin", "GameRendererMixin", "PassengerRendererMixin", "PitchKeyOptionsMixin", "BufferBuilderFormatAccessor", "ClientLevelEntityAccessor", "ReplayGearMixin"],
+  "injectors": {"defaultRequire": 1}
+}
