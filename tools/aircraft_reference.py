@@ -17,7 +17,13 @@ ENGINE_RADIUS_SCALE = .91
 COCKPIT_DROP = .29
 COCKPIT_WIDTH_SCALE = .78
 PILOT_EYE = (0, 1.01, 4.50)
-CANOPY_HINGE = (0, 1.19, 3.90)
+CANOPY_HINGE = (0, .65, 6.64)
+CANOPY_SWING = math.radians(30)
+
+def canopy_angle(opening):
+    t = max(0., min(1., opening))
+    return CANOPY_SWING*t*t*(3-2*t)
+
 FIN_UV_BOUNDS = (-8.0, -.20, -2.75, 2.85)
 
 def top_point(pixel_x, pixel_y):

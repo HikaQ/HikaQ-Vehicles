@@ -16,6 +16,7 @@ public final class J35ARenderer extends EntityRenderer<J35AEntity> {
     }
     @Override public void render(J35AEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         model.render(e, pose, buffers, light, partial);
+        WeaponBayRenderer.renderBay(e, pose, buffers, light, partial);
         if(!com.example.j35a.client.model.ShaderGlazing.deferredTransparency())CockpitInstruments.render(e, pose, buffers, partial);
         super.render(e, yaw, partial, pose, buffers, light);
     }

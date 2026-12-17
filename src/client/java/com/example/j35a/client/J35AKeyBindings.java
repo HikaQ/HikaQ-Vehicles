@@ -22,6 +22,8 @@ public final class J35AKeyBindings {
         KeyMapping cabin = registerKey("cabin", GLFW.GLFW_KEY_I);
         KeyMapping gear = registerKey("gear", GLFW.GLFW_KEY_G);
         KeyMapping canopy = registerKey("canopy", GLFW.GLFW_KEY_C);
+        KeyMapping bay = registerKey("bay", GLFW.GLFW_KEY_J);
+        KeyMapping missile = registerKey("missile", GLFW.GLFW_KEY_M);
         KeyMapping smoke = registerKey("smoke", GLFW.GLFW_KEY_V);
         KeyMapping parked = registerKey("parked", GLFW.GLFW_KEY_P);
         KeyMapping lights = registerKey("lights", GLFW.GLFW_KEY_B);
@@ -35,12 +37,15 @@ public final class J35AKeyBindings {
             J35AEntity aircraft = getControlledAircraft(client);
             sendClicks(client, aircraft, gear, J35ANetworking.TOGGLE_GEAR);
             sendClicks(client, aircraft, canopy, J35ANetworking.TOGGLE_CANOPY);
+            sendClicks(client, aircraft, bay, J35ANetworking.TOGGLE_BAY);
+            if (drainClicks(missile)>0 && aircraft != null)
+                ClientPlayNetworking.send(new ToggleStateC2SPacket(aircraft.getId(), J35ANetworking.FIRE_MISSILE));
             sendClicks(client, aircraft, smoke, J35ANetworking.CYCLE_SMOKE);
             sendClicks(client, aircraft, parked, J35ANetworking.TOGGLE_PARKED);
             sendClicks(client, aircraft, lights, J35ANetworking.CYCLE_LIGHTS);
             while (cabin.consumeClick()) if (aircraft!=null) client.setScreen(new CabinScreen(aircraft));
             while (effects.consumeClick()) if (aircraft != null)
-                client.player.displayClientMessage(net.minecraft.network.chat.Component.literal("飞行特效：" + AircraftEffects.cyclePreset()), true);
+                client.player.displayClientMessage(net.minecraft.network.chat.Component.translatable(AircraftEffects.cyclePreset()), true);
         });
     }
 

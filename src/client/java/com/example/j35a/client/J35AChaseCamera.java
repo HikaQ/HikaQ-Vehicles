@@ -35,7 +35,7 @@ public final class J35AChaseCamera {
             while (toggle.consumeClick()) if (aircraft != null && client.screen == null) {
                 mode = (mode + 1) % 3; resetLook();
                 if (mode == 2) orbitHeading = aircraft.getYRot();
-                client.player.displayClientMessage(Component.literal("视角：" + new String[]{"座舱", "机身跟随", "环绕拍摄"}[mode]), true);
+                client.player.displayClientMessage(Component.translatable("status.j35a.camera." + mode), true);
             }
             while (center.consumeClick()) resetLook();
             if (aircraft != null && client.screen == null) distance = net.minecraft.util.Mth.clamp(distance + (farther.isDown() ? .4f : 0) - (closer.isDown() ? .4f : 0), Boolean.getBoolean("j35a.preview") ? 2 : 12, 60);

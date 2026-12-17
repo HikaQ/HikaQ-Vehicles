@@ -1,6 +1,8 @@
 package com.example.j35a.client.compat;
 
 import com.example.j35a.entity.J35AEntity;
+import com.example.j35a.entity.MissileEntity;
+import com.example.j35a.visual.MissileTrail;
 import com.example.j35a.registry.ModEntities;
 import com.example.j35a.visual.RecordedGearTrack;
 import com.example.j35a.visual.ReplayCameraEvents;
@@ -34,8 +36,9 @@ public final class FlashbackGearTimeline {
                           UUID replay,List<ReplayGearAnimation> corrections) {}
     private static Object owner;
     private record Index(Map<UUID,RecordedGearTrack> gear,Map<UUID,RecordedAnimationTrack> animation,Map<UUID,RecordedVisualTrack> visual,
-                         Map<UUID,RecordedFlightEffectTrack> effects,Map<UUID,ReplayCameraEvents> events) {
-        static final Index EMPTY=new Index(Map.of(),Map.of(),Map.of(),Map.of(),Map.of());
+                         Map<UUID,RecordedFlightEffectTrack> effects,Map<UUID,ReplayCameraEvents> events,
+                         Map<Integer,List<MissileTrail>> exhaust) {
+        static final Index EMPTY=new Index(Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of());
     }
     private static CompletableFuture<Index> pending;
     private static Index tracks=Index.EMPTY;
@@ -86,6 +89,18 @@ public final class FlashbackGearTimeline {
     public static RecordedFlightEffectTrack.Sample effects(UUID aircraft,double tick,boolean filming) {
         var track=tracks.effects.get(aircraft);return track==null?null:track.at(tick,filming);
     }
+    public static List<MissileTrail> exhaust(double tick) {
+        return tracks.exhaust.getOrDefault((int)Math.floor(tick)>>5,List.of());
+    }
+    public static MissileTrail projectileTrack(UUID id,double tick) {
+        if (Double.isFinite(tick))
+            for (var trace:exhaust(tick)) if (trace.id().equals(id)) return trace;
+        return null;
+    }
+    public static Vec3 projectile(UUID id,double tick) {
+        var trace=projectileTrack(id,tick);
+        return trace==null?null:trace.tipAt(tick);
+    }
     public static com.example.j35a.visual.RainEffects.Motion rain(UUID aircraft,double tick) {
         var track=tracks.effects.get(aircraft);
         return track==null ? com.example.j35a.visual.RainEffects.STILL : track.rainAt(tick);
@@ -115,6 +130,22 @@ public final class FlashbackGearTimeline {
         final Vector3f axes=new Vector3f(),readout=new Vector3f(),look=new Vector3f(),wheels=new Vector3f(),mechanics=new Vector3f();
         Actor(UUID uuid){this.uuid=uuid;}
     }
+    // Keep the brief smoke window addressable after the projectile has left
+    // the view. Reading an export frame never advances or mutates a trail.
+    private static final class Shots {
+        final Map<Integer,MissileTrail> current=new HashMap<>();
+        final Map<UUID,MissileTrail> recorded=new LinkedHashMap<>();
+        Map<Integer,List<MissileTrail>> index() {
+            Map<Integer,List<MissileTrail>> result=new HashMap<>();
+            for(var trace:recorded.values()) {
+                if(trace.size()<2)continue;
+                for(int bin=trace.firstTick()>>5;bin<=((trace.lastTick()+MissileTrail.LIFE)>>5);bin++)
+                    result.computeIfAbsent(bin,k->new ArrayList<>()).add(trace);
+            }
+            result.replaceAll((k,v)->List.copyOf(v));
+            return Map.copyOf(result);
+        }
+    }
     private static Index read(Source source)throws Exception {
         long start=System.nanoTime();
         int spawnId=packetId(source.codec,new ClientboundAddEntityPacket(0,new UUID(0,1),0,0,0,0,0,ModEntities.J35A,0,Vec3.ZERO,0));
@@ -123,6 +154,7 @@ public final class FlashbackGearTimeline {
         Map<UUID,NavigableMap<Integer,Float>> values=new HashMap<>();Map<Integer,Actor> actors=new HashMap<>();
         Map<UUID,RecordedAnimationTrack.Builder> animations=new HashMap<>();
         Map<UUID,RecordedVisualTrack.Builder> visuals=new HashMap<>();
+        var shots=new Shots();
         int base=0;
         for(var chunk:source.chunks.entrySet()) {
             if(Thread.currentThread().isInterrupted())throw new InterruptedException();
@@ -142,11 +174,11 @@ public final class FlashbackGearTimeline {
                     animations.computeIfAbsent(actor.uuid,k->new RecordedAnimationTrack.Builder()).gap(base,false);
                     visuals.computeIfAbsent(actor.uuid,k->new RecordedVisualTrack.Builder()).gap(base,false);
                 }
-                actors.clear();int remaining=snapshot;
+                actors.clear();shots.current.clear();int remaining=snapshot;
                 while(remaining>0) {
                     int[] id=varIntWithLength(input);int size=input.readInt();
                     if(size<0||size>remaining-id[1]-4)throw new IOException("Invalid snapshot action length");
-                    action(input,id[0],size,actions,base,source,spawnId,dataId,removeId,actors,values,animations,visuals);
+                    action(input,id[0],size,actions,base,source,spawnId,dataId,removeId,actors,values,animations,visuals,shots);
                     remaining-=id[1]+4+size;
                 }
                 int tick=base+1;
@@ -155,7 +187,7 @@ public final class FlashbackGearTimeline {
                     int id=varIntWithLength(input,first)[0];
                     int size=input.readInt();if(size<0)throw new IOException("Invalid action length");
                     if(id<0||id>=actions.length)throw new IOException("Invalid action id");
-                    action(input,id,size,actions,tick,source,spawnId,dataId,removeId,actors,values,animations,visuals);
+                    action(input,id,size,actions,tick,source,spawnId,dataId,removeId,actors,values,animations,visuals,shots);
                     if(actions[id].equals("flashback:action/next_tick"))tick++;
                 }
                 if(tick!=base+chunk.getValue()+1)throw new IOException("Replay duration mismatch");
@@ -174,14 +206,14 @@ public final class FlashbackGearTimeline {
             UUID id=entry.getKey();
             events.put(id,new ReplayCameraEvents(entry.getValue(),result.get(id),base,source.replay,id,source.corrections));
         }
-        return new Index(Map.copyOf(result),Map.copyOf(poses),Map.copyOf(visualTracks),Map.copyOf(effectTracks),Map.copyOf(events));
+        return new Index(Map.copyOf(result),Map.copyOf(poses),Map.copyOf(visualTracks),Map.copyOf(effectTracks),Map.copyOf(events),shots.index());
     }
     private static void action(DataInputStream input,int id,int size,String[] actions,int tick,Source source,
                                int spawnId,int dataId,int removeId,Map<Integer,Actor> actors,Map<UUID,NavigableMap<Integer,Float>> values,
-                               Map<UUID,RecordedAnimationTrack.Builder> animations,Map<UUID,RecordedVisualTrack.Builder> visuals)throws IOException {
+                               Map<UUID,RecordedAnimationTrack.Builder> animations,Map<UUID,RecordedVisualTrack.Builder> visuals,Shots shots)throws IOException {
         if(id<0||id>=actions.length)throw new IOException("Invalid action id");
         if(actions[id].equals("flashback:action/move_entities")) {
-            movement(input,size,tick,actors,visuals);return;
+            movement(input,size,tick,actors,visuals,shots);return;
         }
         if(!actions[id].equals("flashback:action/game_packet")){input.skipNBytes(size);return;}
         if(size<1)throw new IOException("Empty game packet");
@@ -193,23 +225,37 @@ public final class FlashbackGearTimeline {
         try {
             buffer.writeVarInt(packet[0]);buffer.writeBytes(data);Packet<?> decoded=source.codec.decode(buffer);
             if(decoded instanceof ClientboundAddEntityPacket spawn) {
+                shots.current.remove(spawn.getId());
                 Actor previous=actors.remove(spawn.getId());if(previous!=null) {
                     sample(values,previous.uuid,tick,Float.NaN);
                     animations.computeIfAbsent(previous.uuid,k->new RecordedAnimationTrack.Builder()).gap(tick,true);
                     visuals.computeIfAbsent(previous.uuid,k->new RecordedVisualTrack.Builder()).gap(tick,true);
                 }
-                if(spawn.getType()==ModEntities.J35A) {
+                if(spawn.getType()==ModEntities.MISSILE) {
+                    var trace=shots.recorded.computeIfAbsent(spawn.getUUID(),MissileTrail::new);
+                    trace.add(tick,new Vec3(spawn.getX(),spawn.getY(),spawn.getZ()));
+                    shots.current.put(spawn.getId(),trace);
+                } else if(spawn.getType()==ModEntities.J35A) {
                     actors.put(spawn.getId(),new Actor(spawn.getUUID()));
                     visuals.computeIfAbsent(spawn.getUUID(),k->new RecordedVisualTrack.Builder())
                             .sample(POSITION,tick,spawn.getX(),spawn.getY(),spawn.getZ());
                 }
             } else if(decoded instanceof ClientboundRemoveEntitiesPacket removal) {
-                for(int entity:removal.getEntityIds()){var a=actors.remove(entity);if(a!=null) {
+                for(int entity:removal.getEntityIds()){
+                    shots.current.remove(entity);
+                    var a=actors.remove(entity);if(a!=null) {
                     sample(values,a.uuid,tick,Float.NaN);
                     animations.computeIfAbsent(a.uuid,k->new RecordedAnimationTrack.Builder()).gap(tick,true);
                     visuals.computeIfAbsent(a.uuid,k->new RecordedVisualTrack.Builder()).gap(tick,true);
                 }}
             } else if(decoded instanceof ClientboundSetEntityDataPacket metadata) {
+                var trace=shots.current.get(metadata.id());
+                if(trace!=null) {
+                    for(var field:metadata.packedItems())
+                        if(field.id()==MissileEntity.rotationDataId() && field.value() instanceof Quaternionf q)
+                            trace.orientation(q);
+                    return;
+                }
                 var a=actors.get(metadata.id());if(a==null)return;
                 var ids=J35AEntity.animationDataIds();var visualIds=J35AEntity.visualDataIds();var effectIds=J35AEntity.effectDataIds();
                 for(var field:metadata.packedItems()) {
@@ -254,7 +300,7 @@ public final class FlashbackGearTimeline {
     }
     /** Same movement action layout as Flashback's ReplayServer, without loading terrain. */
     private static void movement(DataInputStream source,int size,int tick,Map<Integer,Actor> actors,
-                                 Map<UUID,RecordedVisualTrack.Builder> visuals)throws IOException {
+                                 Map<UUID,RecordedVisualTrack.Builder> visuals,Shots shots)throws IOException {
         if(size<1||size>16*1024*1024)throw new IOException("Invalid movement action size");
         byte[] data=source.readNBytes(size);if(data.length!=size)throw new EOFException();
         try(var input=new DataInputStream(new ByteArrayInputStream(data))) {
@@ -267,6 +313,8 @@ public final class FlashbackGearTimeline {
                     int id=varInt(input);double x=input.readDouble(),y=input.readDouble(),z=input.readDouble();
                     input.skipNBytes(12); // yaw, pitch, head yaw
                     boolean grounded=input.readBoolean();
+                    var trace=shots.current.get(id);
+                    if(trace!=null)trace.add(tick,new Vec3(x,y,z));
                     var actor=actors.get(id);
                     if(actor!=null) {
                         var visual=visuals.computeIfAbsent(actor.uuid,k->new RecordedVisualTrack.Builder());

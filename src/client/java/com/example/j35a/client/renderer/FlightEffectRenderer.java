@@ -1,11 +1,13 @@
 package com.example.j35a.client.renderer;
 
+import com.example.j35a.client.FlightEntities;
 import com.example.j35a.J35AMod;
 import com.example.j35a.client.AircraftEffects;
 import com.example.j35a.client.model.AircraftRenderTypes;
 import com.example.j35a.client.model.HeatHazeRenderer;
 import com.example.j35a.client.model.J35AModel;
 import com.example.j35a.entity.J35AEntity;
+import com.example.j35a.entity.MissileEntity;
 import com.example.j35a.entity.FlightController;
 import com.example.j35a.visual.EffectWeather;
 import com.example.j35a.visual.LampFinish;
@@ -37,7 +39,7 @@ public final class FlightEffectRenderer {
     private static final int MACH_CELLS = 9;
     private static final ResourceLocation WHITE = J35AMod.id("textures/entity/effect_white.png");
     static final ResourceLocation SOFT = J35AMod.id("textures/entity/effect_soft.png");
-    private static final ResourceLocation RIBBON = J35AMod.id("textures/entity/effect_ribbon.png");
+    static final ResourceLocation RIBBON = J35AMod.id("textures/entity/effect_ribbon.png");
     static final ResourceLocation SMOKE = J35AMod.id("textures/entity/touchdown.png");
     private static final MultiBufferSource.BufferSource EFFECT_BUFFERS = MultiBufferSource.immediate(new ByteBufferBuilder(256 * 1024));
     private static Matrix4f worldPose, worldProjection, worldModelView;
@@ -47,6 +49,7 @@ public final class FlightEffectRenderer {
     private static RenderTarget worldDepth;
     private static final java.util.ArrayList<J35AEntity> visiblePlanes=new java.util.ArrayList<>();
     private static final java.util.ArrayList<J35AEntity> emitters=new java.util.ArrayList<>();
+    private static final java.util.ArrayList<MissilePlumeRenderer.Flame> flames=new java.util.ArrayList<>();
     private static boolean frameReady,depthCaptured;
     private FlightEffectRenderer() { }
 
@@ -349,7 +352,7 @@ public final class FlightEffectRenderer {
     public static void captureWorldFrame(WorldRenderContext context) {
         worldPose = null;
         trailFrustum=null;
-        if (!frameReady || context.matrixStack() == null) {visiblePlanes.clear();emitters.clear();RainRenderer.clear();return;}
+        if (!frameReady || context.matrixStack() == null) {visiblePlanes.clear();emitters.clear();flames.clear();RainRenderer.clear();return;}
         worldPose = new Matrix4f(context.matrixStack().last().pose());
         worldProjection = new Matrix4f(context.projectionMatrix());
         worldModelView = new Matrix4f(RenderSystem.getModelViewMatrix());
@@ -363,8 +366,8 @@ public final class FlightEffectRenderer {
         var frustum=context.frustum();
         var camera=context.camera().getPosition();
         float partial=context.tickCounter().getGameTimeDeltaPartialTick(false);
-        boolean trails=false;
         double now = AircraftEffects.trailTime(partial);
+        boolean trails=MissileTrailRenderer.visible(now,camera,frustum);
         for (var state:AircraftEffects.states()) {
             // A previous curve can still be in shot when the emitter is behind us.
             trails |= !state.trail.isEmpty();
@@ -391,13 +394,22 @@ public final class FlightEffectRenderer {
      * Never cull trails this way: they can remain in view after the plane has left. */
     private static boolean collectOverlays(WorldRenderContext context) {
         visiblePlanes.clear();
+        flames.clear();
+        var aircraft=FlightEntities.in(context.world());
+        if (aircraft.isEmpty()) return false;
         var camera=context.camera().getPosition();
         var frustum=context.frustum();
         float partial=context.tickCounter().getGameTimeDeltaPartialTick(false);
         boolean glazing=com.example.j35a.client.model.ShaderGlazing.deferredTransparency();
         boolean raining=AircraftEffects.preset()!=AircraftEffects.Preset.OFF && context.world().getRainLevel(partial)>.01f;
-        for(var entity:context.world().entitiesForRendering()) {
-            if(!(entity instanceof J35AEntity plane) || plane.isRemoved())continue;
+        for(var entity:aircraft) {
+            if (entity.isRemoved()) continue;
+            if (entity instanceof MissileEntity shot && flames.size()<48 && AircraftEffects.preset()!=AircraftEffects.Preset.OFF) {
+                var flame=MissilePlumeRenderer.sample(shot,partial,camera,frustum);
+                if (flame!=null) flames.add(flame);
+                continue;
+            }
+            if(!(entity instanceof J35AEntity plane))continue;
             double d2=plane.distanceToSqr(camera);
             // A recording can begin with the aircraft already parked, before
             // the first movement sample. Its canopy is still out in the rain.
@@ -411,7 +423,7 @@ public final class FlightEffectRenderer {
             if(frustum!=null && !frustum.isVisible(plane.getBoundingBoxForCulling().move(offset)))continue;
             visiblePlanes.add(plane);
         }
-        return !visiblePlanes.isEmpty();
+        return !visiblePlanes.isEmpty() || !flames.isEmpty();
     }
     public static void renderAfterWorld() {
         if (worldPose == null) return;
@@ -441,6 +453,9 @@ public final class FlightEffectRenderer {
             pose.popPose();
         }
         renderTrails(pose, camera, partial, EFFECT_BUFFERS);
+        MissileTrailRenderer.draw(pose.last(),camera,AircraftEffects.trailTime(partial),trailFrustum,EFFECT_BUFFERS);
+        for (var flame:flames) MissilePlumeRenderer.draw(flame,pose.last(),EFFECT_BUFFERS);
+        flames.clear();
         renderTouchdowns(pose.last(), camera, partial, EFFECT_BUFFERS);
         RainRenderer.spray(pose.last(),camera,EFFECT_BUFFERS);
         trailFrustum=null;
@@ -672,7 +687,7 @@ public final class FlightEffectRenderer {
         Vec3 across=new Vec3(frame.tx(),frame.ty(),frame.tz()).cross(relative.scale(-1)).normalize();
         return across.lengthSqr()<.01?new Vec3(frame.sx(),frame.sy(),frame.sz()):across;
     }
-    private static void vertex(VertexConsumer out, PoseStack.Pose pose, Vec3 p, float u, float v,
+    static void vertex(VertexConsumer out, PoseStack.Pose pose, Vec3 p, float u, float v,
                                float r, float g, float b, float alpha, int light) {
         out.addVertex(pose, (float) p.x, (float) p.y, (float) p.z).setColor(r, g, b, Math.max(0, Math.min(1, alpha)))
                 .setUv(u, v).setLight(light);

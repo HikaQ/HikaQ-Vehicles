@@ -1,0 +1,125 @@
+{
+  "aircraft.core": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/core",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.inlet": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/inlet",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.reheat": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/reheat",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.cabin": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/cabin",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.wind": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/wind",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.runway": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/runway",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.rain": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/rain",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.hydraulic": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/hydraulic",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.lock": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/lock",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.latch": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/latch",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.lightoff": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/lightoff",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.touchdown": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/touchdown",
+        "attenuation_distance": 224
+      }
+    ]
+  },
+  "aircraft.bay_lock": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/bay_lock",
+        "attenuation_distance": 224
+      }
+    ],
+    "subtitle": "subtitles.j35a.bay_lock"
+  },
+  "aircraft.rack": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/rack",
+        "attenuation_distance": 224
+      }
+    ],
+    "subtitle": "subtitles.j35a.rack"
+  },
+  "aircraft.ignition": {
+    "sounds": [
+      {
+        "name": "j35a:aircraft/ignition",
+        "attenuation_distance": 224
+      }
+    ],
+    "subtitle": "subtitles.j35a.ignition"
+  }
+}

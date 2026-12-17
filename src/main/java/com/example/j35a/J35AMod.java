@@ -21,8 +21,10 @@ public final class J35AMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModEntities.initialize();
+        com.example.j35a.registry.MissileRules.initialize();
         ModItems.initialize();
         com.example.j35a.registry.ModParticles.initialize();
+        com.example.j35a.registry.ModSounds.initialize();
         J35ANetworking.register();
         J35Command.register();
         // Shutdown can save players before their individual disconnect events.

@@ -1,5 +1,6 @@
 package com.example.j35a.client.compat;
 
+import com.example.j35a.client.FlightEntities;
 import com.example.j35a.entity.J35AEntity;
 import com.example.j35a.visual.ReplayGearAnimation;
 import com.example.j35a.visual.RecordedVisualTrack;
@@ -80,7 +81,7 @@ public final class FlashbackGearOverride {
             // The camera and all render passes share this recorded origin. This
             // only touches already-tracked replay entities, never live physics.
             var level=Minecraft.getInstance().level;
-            if(level!=null)for(var entity:level.entitiesForRendering())if(entity instanceof J35AEntity plane) {
+            if(level!=null)for(var entity:FlightEntities.in(level))if(entity instanceof J35AEntity plane && !plane.isRemoved()) {
                 var position=visual(plane,RecordedVisualTrack.POSITION);
                 if(position!=null) {plane.setPos(position[0],position[1],position[2]);plane.setOldPosAndRot();}
             }

@@ -281,7 +281,7 @@ for s in (-1,1):
 build_wheel(mesh,tube,True)
 landing_lamps(mesh,tube)
 
-# Fixed windscreen and aft-opening canopy meet along the sloping photographed bow.
+# Front and rear glass meet on the internal bow and tilt forward as a unit.
 # The front frame is forward at its crown, aft at the sill, unlike a vertical hoop.
 nr=40
 for name,aft in [('windscreen_glass',False),('canopy_glass',True)]:
@@ -494,9 +494,16 @@ bpy.context.view_layer.update()
 finish_trim(PARTS,MATS)
 from aircraft_cockpit_depth import build_cabin, REVISION as CABIN_REVISION
 build_cabin(mesh)
-from aircraft_surface_finish import finish_exterior, match_bay_shading, REVISION as SURFACE_FINISH_REVISION
+from aircraft_surface_finish import finish_exterior, match_bay_shading
+from aircraft_highlights import finish_highlights, REVISION as SURFACE_FINISH_REVISION
 finish_exterior(AIRFRAME, mesh, CONTROL_HINGES)
 match_bay_shading(AIRFRAME, PARTS)
+finish_highlights(AIRFRAME)
+from aircraft_cockpit_details import build_canopy_lining
+build_canopy_lining(mesh,tube)
+from aircraft_weapons import split_belly
+from aircraft_bay_profile import REVISION as WEAPON_BAY_REVISION
+split_belly(AIRFRAME,PARTS)
 bpy.context.view_layer.update()
 dg=bpy.context.evaluated_depsgraph_get(); vi=1
 objpath=OUT/'models/entity/j35a_airframe.obj'
@@ -518,6 +525,7 @@ with objpath.open('w',encoding='utf-8') as f:
                 group='engine_nozzle_'+side
         if o.name.startswith('canopy'): group='canopy'
         if o.name.startswith('windscreen'): group='windscreen'
+        if o.name.startswith('weapon_'): group=o.name
         if o.name.startswith('harness_worn'): group='harness_worn'
         if o.name.startswith('harness_stowed'): group='harness_stowed'
         if o.name in BAY_HINGES: group=o.name
@@ -550,7 +558,7 @@ with (OUT/'models/entity/j35a_airframe.mtl').open('w',encoding='utf-8') as f:
                       'nav_starboard':(-5.94,surface(-3.43,5.94,True)+.050,-3.43),
                       'exhaust_port':(ENGINE_CENTER_X,0,aft_z(-8.30)),
                       'exhaust_starboard':(-ENGINE_CENTER_X,0,aft_z(-8.30))}},indent=2),encoding='utf-8')
-(SRC/'model_manifest.json').write_text(json.dumps({'revision':'whole-topology-v44','gear_revision':'longitudinal-linkage-v53','gear_finish_revision':GEAR_FINISH_REVISION,'mechanical_revision':'rolling-steering-suspension-nozzles-v54','cockpit_revision':'articulated-hotas-v55','cockpit_detail_revision':INSTRUMENT_REVISION,'cabin_finish_revision':CABIN_REVISION,'surface_finish_revision':SURFACE_FINISH_REVISION,'pilot_pose_revision':'fixed-neck-seat-clearance-v70','exterior_detail_revision':'wheel-bay-nozzle-v60','nozzle_revision':'longitudinal-petal-crown-v83','glazing_revision':'transverse-glass-and-rim-v90','forebody_revision':'photo-guided-cheek-volume-v83','inlet_revision':'continuous-bottom-inboard-corner-v96','cowl_revision':'fixed-rim-local-fairing-v97','inlet_finish_revision':inlet_finish['revision'],'tail_finish_revision':tail_finish['revision'],'fin_fit_revision':fin_fit['revision'],'upper_rim_revision':upper_rim['revision'],'aft_skin_revision':'fixed-outline-wing-aft-fairing-v98','aft_exterior_revision':'seated-petal-root-wing-saddle-v84','control_seam_revision':'rim-sample-tessellation-v85','nozzle_visual_fit':{'petals_per_engine':24,'tooth_depth':.11,'exact_airframe_count_verified':False},'lights_revision':'lamp-fixtures-v61','paint_revision':PAINT_REVISION,'junction_revision':'forebody-rail-collar-v65','control_detail_revision':'moving-fairing-root-clearance-v66','bay_skin_revision':'preserved-door-corner-normals-v67','bay_seam_revision':'moving-door-perimeters-v68','reference':'j35-3view.png','layout':VARIANT,'wing_outline':WING,'units':'model units','axes':'+Z forward, +Y up, +X port','triangles':(vi-1)//3,'parts':len(PARTS),'pilot_eye':PILOT_EYE,'canopy_hinge':CANOPY_HINGE,'gear_ground':-2.19},indent=2),encoding='utf-8')
+(SRC/'model_manifest.json').write_text(json.dumps({'revision':'whole-topology-v44','gear_revision':'longitudinal-linkage-v53','gear_finish_revision':GEAR_FINISH_REVISION,'mechanical_revision':'rolling-steering-suspension-nozzles-v54','cockpit_revision':'articulated-hotas-v55','cockpit_detail_revision':INSTRUMENT_REVISION,'cabin_finish_revision':CABIN_REVISION,'surface_finish_revision':SURFACE_FINISH_REVISION,'pilot_pose_revision':'fixed-neck-seat-clearance-v70','exterior_detail_revision':'wheel-bay-nozzle-v60','nozzle_revision':'longitudinal-petal-crown-v83','glazing_revision':'forward-hinged-complete-canopy-v146','forebody_revision':'photo-guided-cheek-volume-v83','inlet_revision':'continuous-bottom-inboard-corner-v96','cowl_revision':'fixed-rim-local-fairing-v97','inlet_finish_revision':inlet_finish['revision'],'tail_finish_revision':tail_finish['revision'],'fin_fit_revision':fin_fit['revision'],'upper_rim_revision':upper_rim['revision'],'aft_skin_revision':'fixed-outline-wing-aft-fairing-v98','aft_exterior_revision':'seated-petal-root-wing-saddle-v84','control_seam_revision':'rim-sample-tessellation-v85','nozzle_visual_fit':{'petals_per_engine':24,'tooth_depth':.11,'exact_airframe_count_verified':False},'lights_revision':'lamp-fixtures-v61','paint_revision':PAINT_REVISION,'weapon_bay_revision':WEAPON_BAY_REVISION,'junction_revision':'forebody-rail-collar-v65','control_detail_revision':'moving-fairing-root-clearance-v66','bay_skin_revision':'preserved-door-corner-normals-v67','bay_seam_revision':'moving-door-perimeters-v68','reference':'j35-3view.png','layout':VARIANT,'wing_outline':WING,'units':'model units','axes':'+Z forward, +Y up, +X port','triangles':(vi-1)//3,'parts':len(PARTS),'pilot_eye':PILOT_EYE,'canopy_hinge':CANOPY_HINGE,'gear_ground':-2.19},indent=2),encoding='utf-8')
 
 # Preview scene is kept separate from exported game parts.
 for o in PARTS:

@@ -138,6 +138,7 @@ def build_materials(out):
     defs={
         'skin':((.48,.515,.55),.18,.49,1,0),'skin_side':((.48,.515,.55),.18,.49,1,0),
         'skin_belly':((.48,.515,.55),.18,.49,1,0),
+        'bay_door':((.465,.51,.515),.32,.50,1,0),
         'skin_plain':((.48,.515,.55),.18,.49,1,0),'fin':((.48,.515,.55),.18,.49,1,0),
         'fin_reverse':((.48,.515,.55),.18,.49,1,0),
         'fin_inner':((.48,.515,.55),.18,.49,1,0),
@@ -167,6 +168,7 @@ def build_materials(out):
     for name,(color,metal,rough,alpha,emission) in defs.items():
         size=4096 if name=='skin' else 2048 if name in ['skin_side','skin_belly'] else 1024 if name.startswith('fin') else 512 if name=='petal' else 256 if name in ['glass','fire','exhaust','metal'] else 64
         width,height=(4096,1024) if name=='skin_side' else (size,size)
+        if name=='bay_door':width,height=384,2048
         if name=='intake_wall':width,height=256,64
         a=np.empty((height,width,4),dtype=np.float32); a[:,:,:3]=color; a[:,:,3]=alpha
         if name=='intake_wall':
@@ -176,6 +178,9 @@ def build_materials(out):
             a=lens_albedo(name)
         if name in CHARTS:
             draw_livery(Paint(a,CHARTS[name],metric=True),name)
+        if name=='bay_door':
+            from aircraft_weapons import paint_liner, LINER_CHART
+            paint_liner(Paint(a,LINER_CHART,metric=True))
         if name=='metal':
             vv,uu=np.mgrid[0:size,0:size]/(size-1)
             streak=.018*np.sin(uu*148)+.01*np.sin(uu*41)

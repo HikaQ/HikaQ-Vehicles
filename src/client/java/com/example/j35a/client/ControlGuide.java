@@ -41,6 +41,8 @@ final class ControlGuide {
                 new Row(GROUND, "park", keys.get("parked")),
                 new Row(AIR, "hold", keys.get("parked")),
                 new Row(AIR, "gear", keys.get("gear")),
+                new Row(BOTH, "bay", keys.get("bay")),
+                new Row(AIR, "missile", keys.get("missile")),
                 new Row(AIR, "smoke", keys.get("smoke")),
                 new Row(BOTH, "lights", keys.get("lights")),
                 new Row(BOTH, "camera", keys.get("chase_camera")),
@@ -107,7 +109,8 @@ final class ControlGuide {
         final int modes;
         final String action;
         final Cap left, right;
-        final Component label;
+        Component label;
+        private int remaining = -1;
         private int width;
         private boolean shown;
 
@@ -124,6 +127,14 @@ final class ControlGuide {
             if (left == null) return false;
             if (action.equals("zoom")) return J35AChaseCamera.mode != 0;
             if (action.equals("gear")) return !ground || !plane.isGearDown();
+            if (action.equals("missile")) {
+                if (ground || !plane.isBayOpen()) return false;
+                if (remaining != plane.missiles()) {
+                    remaining = plane.missiles();
+                    label = Component.translatable("hud.j35a.guide.missile",remaining);
+                }
+                return true;
+            }
             return (modes & (ground ? GROUND : AIR)) != 0;
         }
     }

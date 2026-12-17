@@ -9,8 +9,9 @@ import numpy as np
 from aircraft_layout import TAIL_ROOT_X, wing_trailing_z, wing_z, AILERON_CHORD
 from aircraft_reference import top_point, FIN_UV_BOUNDS
 from aircraft_tail import fin_edges
+from aircraft_bay_profile import REAR, FRONT, perimeter
 
-PAINT_REVISION = 'panel-tones-v104'
+PAINT_REVISION = 'belly-door-seams-v148'
 PLAN = (-7., -9.5, 7., 9.5)
 SIDE = (-9.5, -1.8, 9.5, 2.0)
 CHARTS = {'skin': PLAN, 'skin_belly': PLAN, 'skin_side': SIDE,
@@ -170,15 +171,19 @@ def wing(m, underside):
 
 
 def belly(p):
+    # One outline shared by both doors, with one straight meeting seam.
+    m = Panels(p)
+    outline = perimeter()
+    m.tone(outline, .975)
+    m.line([*outline,outline[0]], .016, .605)
+    m.line([(0, REAR), (0, FRONT)], .014, .64)
     for s in (-1,1):
         m = Panels(p,s)
-        m.panel(.374,.14,.502,5.71,.13,.979,.013)
-        m.line([(.715,2.61),(.715,-2.57),(.87,-2.78),(1.273,-2.78)],.011,.85)
+        m.line([(.80,REAR),(.80,-2.60),(.92,-2.78),(1.273,-2.78)],.010,.865)
         m.panel(1.105,-.62,.337,1.18,.065,.963)
         m.panel(1.105,-1.866,.337,1.022,.065,.963)
         m.line([(.32,-5.88),(1.27,-5.88)],.012,.824)
         m.panel(.72,-4.87,.35,.65,.087,.953)
-        m.rivets((.3,2.89),(.49,2.89),(.3,-2.609),(.49,-2.609))
     m = Panels(p)
     m.panel(0,-3.75,.338,.49,.056,.964)
 

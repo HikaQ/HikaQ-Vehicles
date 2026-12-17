@@ -1,6 +1,7 @@
 package com.example.j35a.client;
 
 import com.example.j35a.entity.J35AEntity;
+import com.example.j35a.entity.MissileEntity;
 import com.example.j35a.entity.FlightController;
 import com.example.j35a.client.model.J35AModel;
 import com.example.j35a.client.renderer.FlightEffectRenderer;
@@ -11,6 +12,7 @@ import com.example.j35a.registry.ModParticles;
 import com.example.j35a.visual.FlightEffectEnvelope;
 import com.example.j35a.visual.RecordedVisualTrack;
 import com.example.j35a.visual.TouchdownSmoke;
+import com.example.j35a.visual.MissileTrail;
 import com.example.j35a.visual.HeatHaze;
 import com.example.j35a.client.compat.FlashbackGearOverride;
 import com.example.j35a.client.compat.FlashbackGearTimeline;
@@ -47,6 +49,7 @@ public final class AircraftEffects {
     }
     private static final SimpleParticleType[] SMOKE = {ModParticles.RED_SMOKE, ModParticles.RED_SMOKE, ModParticles.YELLOW_SMOKE, ModParticles.BLUE_SMOKE};
     private static final Map<UUID, State> STATES = new LinkedHashMap<>();
+    private static final Map<UUID, MissileTrail> EXHAUST = new LinkedHashMap<>();
     private static ClientLevel level;
     private static int ticks;
     private static Preset preset = Preset.NATURAL;
@@ -54,6 +57,10 @@ public final class AircraftEffects {
     public static Preset preset() { return preset; }
     public static int ticks() { return ticks; }
     public static Collection<State> states() { return STATES.values(); }
+    public static Collection<MissileTrail> exhaust(double now) {
+        return Double.isFinite(FlashbackGearOverride.frameTick()) ?
+                FlashbackGearTimeline.exhaust(now) : EXHAUST.values();
+    }
     public static State state(J35AEntity plane) { return STATES.get(plane.getUUID()); }
     public static double time(J35AEntity plane,float partial) {
         var state=state(plane);return state!=null&&state.replay?state.frameTime:plane.tickCount+partial;
@@ -65,7 +72,7 @@ public final class AircraftEffects {
     }
     public static void setPreset(Preset value, boolean save) {
         preset = value;
-        if (value == Preset.OFF) STATES.clear();
+        if (value == Preset.OFF) { STATES.clear(); EXHAUST.clear(); }
         if (save) try {
             var json = new JsonObject(); json.addProperty("preset", value.name().toLowerCase(Locale.ROOT));
             Files.writeString(FabricLoader.getInstance().getConfigDir().resolve("j35a-effects.json"), json.toString());
@@ -73,7 +80,7 @@ public final class AircraftEffects {
     }
     public static String cyclePreset() {
         setPreset(Preset.values()[(preset.ordinal() + 1) % Preset.values().length], true);
-        return switch (preset) { case NATURAL -> "自然"; case FILMING -> "航展"; case OFF -> "关闭"; };
+        return "status.j35a.effects." + preset.name().toLowerCase(Locale.ROOT);
     }
     public static void register() {
         com.example.j35a.client.model.FlightEffectShader.register();
@@ -91,21 +98,32 @@ public final class AircraftEffects {
         });
     }
     private static void tick(Minecraft mc) {
-        if (mc.level != level) { STATES.clear(); level = mc.level; ticks = 0; }
+        if (mc.level != level) { STATES.clear(); EXHAUST.clear(); level = mc.level; ticks = 0; }
         if (level == null || mc.isPaused()) return;
         ++ticks;
         Vec3 viewer = mc.gameRenderer.getMainCamera().getPosition();
         List<J35AEntity> planes = new ArrayList<>();
-        for (var entity : level.entitiesForRendering()) if (entity instanceof J35AEntity a
-                && a.position().distanceToSqr(viewer) < 384 * 384) planes.add(a);
-        planes.sort(Comparator.comparingDouble(a -> a.position().distanceToSqr(viewer)));
+        boolean live = preset!=Preset.OFF && !Double.isFinite(FlashbackGearOverride.frameTick());
+        if (!live) EXHAUST.clear();
+        else EXHAUST.values().removeIf(trace -> trace.expire(ticks));
+        for (var entity : FlightEntities.in(level)) {
+            if (entity.isRemoved()) continue;
+            if (entity instanceof J35AEntity a && a.position().distanceToSqr(viewer)<384*384) planes.add(a);
+            if (live && entity instanceof MissileEntity shot && shot.tickCount>0) {
+                var id=shot.getUUID();
+                if (EXHAUST.size()>=48 && !EXHAUST.containsKey(id)) continue;
+                var trace=EXHAUST.computeIfAbsent(id,MissileTrail::new);
+                trace.orientation(shot.attitude());
+                trace.add(ticks,shot.position());
+            }
+        }
+        if (planes.size()>MAX_AIRCRAFT) planes.sort(Comparator.comparingDouble(a -> a.position().distanceToSqr(viewer)));
         for (int index = 0; index < Math.min(planes.size(), MAX_AIRCRAFT); index++) {
             J35AEntity a = planes.get(index);
             coloredSmoke(a);
-            if (preset == Preset.OFF) continue;
             // Replay effects are sampled before drawing, even while paused or
             // exporting fractional ticks. Client ticks cannot rebuild their history.
-            if(Double.isFinite(FlashbackGearOverride.frameTick()))continue;
+            if (!live) continue;
             State s = STATES.get(a.getUUID());
             if(s!=null&&s.replay){STATES.remove(a.getUUID());s=null;}
             if (s == null) {
@@ -164,9 +182,9 @@ public final class AircraftEffects {
         if(!Double.isFinite(now)||mc.level==null||preset==Preset.OFF)return;
         var camera=mc.gameRenderer.getMainCamera().getPosition();
         List<J35AEntity> planes=new ArrayList<>();
-        for(var entity:mc.level.entitiesForRendering())if(entity instanceof J35AEntity plane
-                &&plane.distanceToSqr(camera)<384*384)planes.add(plane);
-        planes.sort(Comparator.comparingDouble(a->a.distanceToSqr(camera)));
+        for(var entity:FlightEntities.in(mc.level))if(entity instanceof J35AEntity plane
+                &&!plane.isRemoved() &&plane.distanceToSqr(camera)<384*384)planes.add(plane);
+        if(planes.size()>MAX_AIRCRAFT)planes.sort(Comparator.comparingDouble(a->a.distanceToSqr(camera)));
         Set<UUID> seen=new HashSet<>();
         for(int index=0;index<Math.min(MAX_AIRCRAFT,planes.size());index++) {
             var plane=planes.get(index);UUID id=plane.getUUID();seen.add(id);

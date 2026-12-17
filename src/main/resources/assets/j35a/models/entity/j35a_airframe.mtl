@@ -13,6 +13,11 @@ Kd 1 1 1
 d 1
 map_Kd j35a:entity/skin_belly
 
+newmtl bay_door
+Kd 1 1 1
+d 1
+map_Kd j35a:entity/bay_door
+
 newmtl skin_plain
 Kd 1 1 1
 d 1

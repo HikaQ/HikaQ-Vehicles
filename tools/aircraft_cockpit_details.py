@@ -6,6 +6,58 @@ import math
 from mathutils import Vector
 from aircraft_surfaces import CANOPY, windscreen_join
 from aircraft_canopy import glazing_height as canopy_height, glazing_sill as canopy_sill, glazing_width, rear_join
+from aircraft_reference import CANOPY_HINGE
+
+
+def build_canopy_lining(mesh, tube):
+    """Inner faces exposed when the whole canopy tilts up. Keep the glass outline."""
+    def section(name, rows):
+        n=len(rows[0])
+        faces=[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j)
+               for i in range(len(rows)-1) for j in range(n)]
+        faces.extend([tuple(range(n)),tuple(range(len(rows)*n-1,(len(rows)-1)*n-1,-1))])
+        mesh(name,[p for row in rows for p in row],faces,'edge')
+
+    # Chamfered rails sit just inside the glazing. Span the join continuously
+    # so the bow and the small locking tabs always have a solid lower edge.
+    for side, suffix in [(1,'port'),(-1,'starboard')]:
+        rows=[]
+        for i in range(81):
+            z=4.28+(6.56-4.28)*i/80
+            w=glazing_width(z)
+            h=canopy_sill(z)
+            height=min(.046,.76*(canopy_height(z,w-.024)-h))
+            rows.append([(side*(w-dx),h+dh,z) for dx,dh in (
+                (.003,.001),(.024,height),(.039,height),(.045,height-.006),
+                (.045,.005),(.040,.001))])
+        section('canopy_lower_rail_'+suffix,rows)
+
+    # Return the side rails up the inside of the painted rear frame.
+    rows=[]
+    for j in range(41):
+        t=math.pi*j/40
+        z=rear_join(t)
+        x=glazing_width(z)*math.cos(t)
+        y=canopy_height(z,x)
+        outward=Vector((math.cos(t),math.sin(t),0))
+        # At the side the frame runs aft and up, then levels at the crown.
+        back=Vector((0,.60*math.cos(t)**2,-1)).normalized()
+        rows.append([tuple(Vector((x,y,z))-outward*inset+back*depth)
+                     for inset,depth in ((.006,.006),(.043,.006),(.052,.015),
+                                         (.052,.044),(.011,.044))])
+    section('canopy_aft_return',rows)
+
+    # Short tapered foot inside the pointed nose, seated on a fixed pin.
+    rows=[]
+    for i in range(10):
+        z=6.64-.014*i
+        h=canopy_sill(z)
+        w=max(.012,glazing_width(z)-.011)
+        rows.append([(-w,h+.001,z),(-.67*w,h+.004+.002*i,z),
+                     (.67*w,h+.004+.002*i,z),(w,h+.001,z)])
+    section('windscreen_pivot_foot',rows)
+    _,y,z=CANOPY_HINGE
+    tube('cockpit_canopy_pin',(-.03,y,z),(.03,y,z),.009,'edge',12)
 
 
 def fit_pilot_seat(parts):
@@ -120,8 +172,7 @@ def build_cockpit_details(mesh, box, tube):
         for name,lo,hi in [('windscreen_sill',5.42,6.64),('canopy_frame',3.85,5.42)]:
             points=[];seals=[];rim=[]
             for i in range(43):
-                # Moving black trim ends at the glass/rear-frame joint.
-                # Extending it behind the hinge made it sweep into the spine.
+                # End the black trim at the glass/rear-frame joint.
                 end=4.28 if name=='canopy_frame' else lo
                 z=hi+(end-hi)*i/42
                 inside=glazing_width(z);outside=float(CANOPY(z)[0]);y=canopy_sill(z)
@@ -153,7 +204,7 @@ def build_cockpit_details(mesh, box, tube):
     mesh('canopy_aft',vertices,faces,'skin',True)
     sweep('canopy_aft_seal',points,.005,.004,'rubber')
 
-    # A satin face on the outside of the fixed bow. Use the same transported
+    # A satin face on the outside of the moving bow. Use the same transported
     # section as the bow so the highlight continues around both corners.
     face=[]
     for i,p in enumerate(bow):

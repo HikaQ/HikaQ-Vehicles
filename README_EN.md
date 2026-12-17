@@ -1,6 +1,6 @@
 # HikaQ's Vehicles · 希克的载具
 
-[简体中文](README.md) · **English**　|　[Download latest](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) · [Player guide](docs/player-guide.en.md) · [Build from source](#build-from-source) · [CC BY-NC 4.0 · NonCommercial](LICENSE)
+[简体中文](README.md) · **English**　|　[Download mod](https://github.com/HikaQ/HikaQ-Vehicles/releases) · [Player guide](docs/player-guide.en.md) · [Build from source](#build-from-source) · [CC BY-NC 4.0 · NonCommercial](LICENSE)
 
 Fly the J-35A in Minecraft Java Edition. Watch your instruments from the pilot's seat, switch to an exterior camera, or join friends for a formation flight and film an airshow.
 
@@ -15,6 +15,8 @@ Fly the J-35A in Minecraft Java Edition. Watch your instruments from the pilot's
 Click any screenshot for the full image. These shots come from development builds, some with shaders enabled. The banner above is promotional artwork.
 
 - **Fly** with live instruments and a head-up display from taxi to touchdown. Exterior views show the pilot wearing your current vanilla Minecraft skin.
+- **Listen** as intake whine gives way to exhaust roar behind the jet. With the canopy closed, listen for wind, the gear locks and rain on the glass. Adjust the Friendly Creatures slider in Music & Sounds.
+- **Open the bay** with **J** and launch one missile at a time with **M** in flight. Listen for the rack release and watch the exhaust flare at ignition. Terrain damage is off by default.
 - **Put on an airshow** with colored smoke, afterburner effects, wingtip condensation and tire smoke on touchdown. Rain leaves droplets on the canopy.
 - **Film a flight** with the built-in cockpit, chase and orbit cameras. With the optional Flashback mod, you can mount a replay camera on a wing, the belly or the tail so it rolls with the aircraft.
 
@@ -27,7 +29,7 @@ Click any screenshot for the full image. These shots come from development build
 | [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 or newer |
 | [Fabric API](https://modrinth.com/mod/fabric-api) | A build for 1.21.1, tested with `0.116.18+1.21.1` |
 
-1. Download `HikaQ-Vehicles-*.jar` under **Assets** on the [latest release](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest). Keep the JAR intact.
+1. Download `HikaQ-Vehicles-*.jar` under **Assets** on the [Releases page](https://github.com/HikaQ/HikaQ-Vehicles/releases). Keep the JAR intact.
 2. Place the mod JAR and Fabric API JAR in your instance's `mods` folder and launch with Fabric. Remove older copies first. Releases named `j35a` share the same mod ID.
 3. For multiplayer, install the same mod version and a matching Fabric API on the server and every client. Flashback, shaders and custom maps are optional.
 
@@ -46,7 +48,8 @@ Release **W**, then hold it to unpark and accelerate. Once you have gained speed
 | **Space** | Hold for afterburner |
 | **G** | Toggle landing gear |
 | **P** | Park on the ground or hold position in flight. Press again to resume. |
-| **C / B** | Toggle canopy / cycle lights |
+| **C / B** | Toggle forward-opening canopy / cycle lights |
+| **J / M** | Toggle weapons bay / launch a missile in flight |
 | **H / R** | Switch camera / recenter |
 | **= / -** | Zoom in / out in exterior views |
 | **N / I** | Toggle the controls guide / open the cockpit menu |
@@ -54,6 +57,8 @@ Release **W**, then hold it to unpark and accelerate. Once you have gained speed
 | **Left Shift** | Dismount |
 
 Change bindings under **Options → Controls → Key Binds → HikaQ's Vehicles**. The on-screen guide follows your bindings. If **R** also reloads Iris shaders, rebind either action. See [multiplayer handoff](docs/player-guide.en.md#multiplayer-handoff) for what happens when a pilot disconnects.
+
+Open the bay to launch four PL-15s one at a time. Land with the gear down, close the bay and park for three seconds to reload. Missile explosions protect blocks by default and can still hurt entities. [Launch and terrain settings](docs/player-guide.en.md#weapons-bay-and-terrain-protection)
 
 ## Build from source
 

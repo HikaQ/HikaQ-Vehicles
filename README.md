@@ -1,6 +1,6 @@
 # 希克的载具 · HikaQ's Vehicles
 
-**简体中文** · [English](README_EN.md)　|　[下载最新版](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) · [玩家指南](docs/player-guide.md) · [源码构建](#从源码构建) · [CC BY-NC 4.0 · 仅限非商用](LICENSE)
+**简体中文** · [English](README_EN.md)　|　[下载模组](https://github.com/HikaQ/HikaQ-Vehicles/releases) · [玩家指南](docs/player-guide.md) · [源码构建](#从源码构建) · [CC BY-NC 4.0 · 仅限非商用](LICENSE)
 
 在 Minecraft Java 版里驾驶歼-35A。坐进座舱，看仪表随飞行状态变化，也可以切到机外视角，和朋友一起飞编队、拉彩烟、拍航展。
 
@@ -15,6 +15,8 @@
 点击图片看原图。这三张图来自开发期间的游戏实拍，部分开启了光影。上方封面是宣传插画。
 
 - **驾驶**　从地面滑行、起飞到着陆，座舱仪表和抬头显示会实时更新。机外能看到穿着当前原版皮肤的驾驶员。
+- **声音**　从机头绕到机尾，可以听到进气啸声逐渐让位于喷流轰鸣。关上舱盖后，能听见风噪、起落架锁定和雨点声。在「音乐和声音」里调节「友好生物」音量。
+- **弹舱**　按 **J** 打开机腹弹舱，飞行中按 **M** 逐枚发射。挂架释放、点火声和尾焰跟随发射动作。默认保护地形。
 - **航展**　切换彩烟，观察加力尾焰、翼尖凝结尾迹和轮胎触地烟。下雨时，舱盖上会出现水珠。
 - **拍摄**　内置座舱、追尾和环绕视角。另装 Flashback 后，还可以在回放里把镜头固定在机翼、机腹或机尾，让画面随飞机一起滚转。
 
@@ -27,7 +29,7 @@
 | [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 或更高 |
 | [Fabric API](https://modrinth.com/mod/fabric-api) | 选 1.21.1 对应版本，测试使用 `0.116.18+1.21.1` |
 
-1. 在 [Releases](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) 页面的 **Assets** 下下载 `HikaQ-Vehicles-*.jar`。安装模组只需下载这个文件，无需解压。
+1. 在 [Releases](https://github.com/HikaQ/HikaQ-Vehicles/releases) 页面的 **Assets** 下下载 `HikaQ-Vehicles-*.jar`。安装模组只需下载这个文件，无需解压。
 2. 把模组 JAR 和 Fabric API 的 JAR 放入当前游戏实例的 `mods` 文件夹，使用 Fabric 启动。更新时请移除旧版，旧文件名 `j35a` 与新版共用同一个模组 ID。
 3. 联机时，服务器和每位玩家都要安装同版模组及对应的 Fabric API。普通游玩无需 Flashback、光影或专用地图。
 
@@ -46,7 +48,8 @@
 | **空格** | 按住加力 |
 | **G** | 收放起落架 |
 | **P** | 在地面停放或在空中暂停，再按一次恢复 |
-| **C / B** | 开关舱盖 / 切换灯光 |
+| **C / B** | 整体前掀舱盖 / 切换灯光 |
+| **J / M** | 开关武器舱 / 飞行中发射一枚导弹 |
 | **H / R** | 切换视角 / 镜头回正 |
 | **= / -** | 拉近 / 拉远机外视角 |
 | **N / I** | 显示或隐藏左侧提示 / 打开座舱菜单 |
@@ -54,6 +57,8 @@
 | **左 Shift** | 下机 |
 
 按键可以在「选项 → 控制 → 按键绑定 → 希克的载具」调整。提示会跟随改键。若按 R 触发 Iris 重载光影，改绑其中一个功能即可。[查看联机交接说明](docs/player-guide.md#联机交接)
+
+弹舱打开后可逐枚发射 4 枚霹雳-15。放轮落地、关舱并停放 3 秒即可补满。导弹爆炸默认保护方块，仍会伤害实体。[查看发射开关与地形保护指令](docs/player-guide.md#武器舱与地图保护)
 
 ## 从源码构建
 

@@ -52,6 +52,8 @@ public final class J35APreviewHarness {
                     if (recordFile != null) {
                         var s=new JsonObject();s.addProperty("tick",server.getTickCount());s.addProperty("worldTime",a.level().getGameTime());
                         s.addProperty("cabinPhase",a.cabinPhase());s.addProperty("canopyOpen",a.isCanopyOpen());s.addProperty("canopy",a.canopyProgress(1));
+                        s.addProperty("bay",a.bayAngle(1));s.addProperty("stores",a.missiles());s.addProperty("rack",a.releaseHeight(1));
+                        s.addProperty("projectiles",player.serverLevel().getEntities(ModEntities.MISSILE,m -> true).size());
                         s.addProperty("gear",a.gearProgress(1));s.addProperty("elevatorSurface",a.elevatorSurface(1));
                         s.addProperty("aileronSurface",a.aileronSurface(1));s.addProperty("rudderSurface",a.rudderSurface(1));
                         Files.writeString(dir.resolve(recordFile+"-server.jsonl"),s+"\n",java.nio.file.StandardOpenOption.CREATE,java.nio.file.StandardOpenOption.APPEND);
@@ -116,6 +118,7 @@ public final class J35APreviewHarness {
                 state.addProperty("cabinPhase",a.cabinPhase());state.addProperty("canopyOpen",a.isCanopyOpen());state.addProperty("canopy",a.canopyProgress(1));
                 state.addProperty("animationRecorded",a.hasRecordedAnimation());
                 state.addProperty("throttle", a.getThrottle()); state.addProperty("parked", a.isParked());
+                state.addProperty("bay",a.bayAngle(1));state.addProperty("stores",a.missiles());state.addProperty("rack",a.releaseHeight(1));
                 state.addProperty("lightMode",a.lightMode());state.addProperty("navLight",a.lights(1).navigation());state.addProperty("landingLight",a.lights(1).landing());
                 state.addProperty("afterburner", a.isAfterburner());
                 state.addProperty("grounded", a.onGround());
@@ -167,7 +170,7 @@ public final class J35APreviewHarness {
                 if (recordFile != null) Files.writeString(Path.of("../artifacts/game", recordFile + "-client.jsonl"),
                         state + System.lineSeparator(), java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
             }
-            if (ticks % 10 == 0 && Files.isRegularFile(CONTROL)) {
+            if (ticks % 2 == 0 && Files.isRegularFile(CONTROL)) {
                 long time = Files.getLastModifiedTime(CONTROL).toMillis();
                 if (time != modified) { modified = time; apply(mc, JsonParser.parseString(Files.readString(CONTROL)).getAsJsonObject()); }
             }
@@ -182,6 +185,24 @@ public final class J35APreviewHarness {
         } catch (Exception ex) { System.err.println("J35A preview: " + ex); }
     }
     private static void apply(Minecraft mc, JsonObject cmd) {
+        for (String name : new String[]{"j35aMissiles","j35aMissileTerrainDamage"})
+            if (cmd.has(name)) mc.player.connection.sendCommand("gamerule "+name+" "+cmd.get(name).getAsBoolean());
+        if (cmd.has("bayAudit")) mc.getSingleplayerServer().execute(() -> {
+            var server=mc.getSingleplayerServer();
+            var level=server.overworld();
+            var player=server.getPlayerList().getPlayer(mc.player.getUUID());
+            if (player==null || !(player.getVehicle() instanceof J35AEntity plane)) return;
+            var tag=plane.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            var copy=ModEntities.J35A.create(level);
+            copy.load(tag);
+            int holes=0;
+            int y=cmd.get("bayAudit").getAsInt()-1;
+            for (int x=-6;x<=6;x++) for (int z=0;z<=90;z++)
+                if (level.getBlockState(new BlockPos(x,y,z)).isAir()) holes++;
+            System.out.println("J35A_BAY enabled="+level.getGameRules().getBoolean(com.example.j35a.registry.MissileRules.ENABLED)
+                    +" terrain="+level.getGameRules().getBoolean(com.example.j35a.registry.MissileRules.TERRAIN)
+                    +" holes="+holes+" ammo="+plane.missiles()+" restored="+copy.missiles()+" angle="+copy.bayAngle(1));
+        });
         if(cmd.has("legacyProgramScopes"))System.setProperty("j35a.legacyProgramScopes",cmd.get("legacyProgramScopes").getAsString());
         if(cmd.has("legacyGlazing"))System.setProperty("j35a.legacyGlazing",cmd.get("legacyGlazing").getAsString());
         if(cmd.has("verifyGlazing"))com.example.j35a.client.model.GlazingUploadAudit.request(cmd.get("verifyGlazing").getAsString());
@@ -273,7 +294,10 @@ public final class J35APreviewHarness {
             float rain=cmd.get("rain").getAsFloat();
             var level=mc.getSingleplayerServer().overworld();
             level.setWeatherParameters(rain>0?0:6000,6000,rain>0,rain>.9f);
-            level.setRainLevel(rain);level.setThunderLevel(rain>.9f?rain:0);
+            // Let vanilla ramp back to clear weather and send the level changes
+            // to the client. Forcing both samples to zero can leave it raining there.
+            if(rain>0) level.setRainLevel(rain);
+            if(rain>.9f) level.setThunderLevel(rain);
         });
         if (cmd.has("tickRate")) mc.getSingleplayerServer().execute(()->mc.getSingleplayerServer().tickRateManager().setTickRate(cmd.get("tickRate").getAsFloat()));
         if (cmd.has("dismount")) mc.getSingleplayerServer().execute(()->{

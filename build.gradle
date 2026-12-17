@@ -179,6 +179,19 @@ tasks.register('aircraftLightChecks', JavaExec) {
     mainClass = 'AircraftLightChecks'
 }
 tasks.named('check') { dependsOn 'aircraftLightChecks' }
+tasks.register('jetAudioChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'JetAudioChecks'
+}
+tasks.named('check') { dependsOn 'jetAudioChecks' }
+tasks.register('weaponBayChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'WeaponBayChecks'
+    args layout.projectDirectory.file('src/main/resources/assets/j35a/models/entity/j35a_airframe.obj').asFile.absolutePath
+}
+tasks.named('check') { dependsOn 'weaponBayChecks' }
 
 java {
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task

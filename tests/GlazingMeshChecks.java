@@ -119,12 +119,18 @@ public final class GlazingMeshChecks {
         for(int i=0;i<mesh.vertices.length;i+=8)source.add(Arrays.toString(Arrays.copyOfRange(mesh.vertices,i,i+8)));
         for(int i=0;i<small.vertices.length;i+=8)
             check(source.contains(Arrays.toString(Arrays.copyOfRange(small.vertices,i,i+8))));
+        check(CanopyFinish.movesWithLid(label.split("/")[0]));
+        check(!CanopyFinish.movesWithLid("airframe"));
         for (int n=0;n<mesh.vertices.length;n+=8) {
             var p=new Vector3f(mesh.vertices[n],mesh.vertices[n+1],mesh.vertices[n+2]);
             for(int i=0;i<=20;i++) {
                 var q=new Vector3f(p);
-                if(label.startsWith("canopy"))q.sub(0,CanopyFinish.HINGE_Y,CanopyFinish.HINGE_Z)
-                        .rotateX(CanopyFinish.SWING*i/20).add(0,CanopyFinish.HINGE_Y,CanopyFinish.HINGE_Z);
+                q.sub(0,CanopyFinish.HINGE_Y,CanopyFinish.HINGE_Z)
+                        .rotateX(CanopyFinish.angle(i/20f)).add(0,CanopyFinish.HINGE_Y,CanopyFinish.HINGE_Z);
+                check(q.y >= p.y-1e-5f);
+                check(q.distance(0,1.01f,4.5f)>.21f);
+                if(i==20 && p.z<4.01f) check(q.z>p.z+.54f && q.y>p.y+1.2f);
+                if(p.z>=6.6399f) check(q.distance(p)<1e-5f);
                 check(q.distance(0,1,5.25f)<2.49f);
             }
         }

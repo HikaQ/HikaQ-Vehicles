@@ -1,5 +1,6 @@
 {
   "required": false,
+  "plugin": "com.example.j35a.client.compat.OptionalClientMixins",
   "package": "com.example.j35a.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": ["FlashbackTrackChangeMixin", "FlashbackTrackControlsMixin", "FlashbackExportCameraMixin", "FlashbackTimelineProbeMixin", "FlashbackVisibilityMixin"],

@@ -3,6 +3,7 @@ package com.example.j35a.client.model;
 import com.example.j35a.J35AMod;
 import com.example.j35a.client.compat.FlashbackGearOverride;
 import com.example.j35a.entity.J35AEntity;
+import com.example.j35a.client.renderer.WeaponBayRenderer;
 import com.example.j35a.visual.CanopyFinish;
 import com.example.j35a.visual.GlazingMesh;
 import com.example.j35a.visual.DistantGlazing;
@@ -142,7 +143,7 @@ public final class J35AModel {
                 var nozzle=key.group.startsWith("engine_nozzle_")?new com.example.j35a.visual.NozzlePoseCache(data,tangents,
                         (key.group.endsWith("starboard")?-1:1)*nozzleShape[0],nozzleShape[1],nozzleShape[2]):null;
                 var glazing=key.material.contains("glass")?new GlazingMesh(data):null;
-                boolean pane=key.material.equals("glass")&&(key.group.equals("windscreen")||key.group.equals("canopy"));
+                boolean pane=key.material.equals("glass")&&CanopyFinish.movesWithLid(key.group);
                 // White is a neutral multiplier. Only these panes get their tint
                 // from the view; the HUD and other windows keep their own maps.
                 String texture=pane?"effect_white":key.material;
@@ -156,8 +157,8 @@ public final class J35AModel {
                 if (!(textures.getTexture(part.texture) instanceof AircraftTexture))
                     textures.register(part.texture, new AircraftTexture(part.texture));
             }
-            for(String lamp:List.of("landing_light_off","red_off","green_off")) {
-                var texture=J35AMod.id("textures/entity/"+lamp+".png");
+            for(String extra:List.of("landing_light_off","red_off","green_off","bay_equipment")) {
+                var texture=J35AMod.id("textures/entity/"+extra+".png");
                 if(!(textures.getTexture(texture) instanceof AircraftTexture))textures.register(texture,new AircraftTexture(texture));
             }
             System.out.println("J35A model loaded: " + result.size() + " material batches, " + positions.size() / 3 + " triangles");
@@ -303,11 +304,13 @@ public final class J35AModel {
             if(deferred&&mat.contains("glass"))continue;
             // Legacy crossed sheets remain in the source asset; dynamic exhaust replaces them.
             if (group.startsWith("afterburner")) continue;
+            // Only the outer paint is exposed with the weapons bay shut.
+            if (mat.equals("bay_door") && plane.bayAngle(partial) <= 0) continue;
             if (sealedGear&&(group.startsWith("gear_")||group.equals("wheelwell"))) continue;
             // Bay liners have an underside opening; an upper/cockpit camera
             // cannot see into that opening. Do not expose their internal side walls.
             if (group.equals("wheelwell") && cameraLocal.y>.59f) continue;
-            if (pilotCamera && (group.equals("pilot") || (group.equals("canopy") || group.equals("windscreen")) && mat.equals("glass"))) continue;
+            if (pilotCamera && (group.equals("pilot") || CanopyFinish.movesWithLid(group) && mat.equals("glass"))) continue;
             if (group.startsWith("pilot") && (playerPilot!=null||!plane.hasVisualPilot())) continue;
             // Solid vanilla hands enclose the shaft ends. The original sculpted
             // grips and switches poke out through the sleeves at some poses.
@@ -384,8 +387,7 @@ public final class J35AModel {
         var mesh=distant?part.distant:part.glazing;
         if(mesh!=part.glazing)AircraftRenderAudit.count("small_panes",1);
         if(part.paneColors!=null) {
-            float opening=part.key.group.equals("canopy")?plane.canopyProgress(partial):0;
-            CanopyFinish.shade(mesh,part.paneColors,local,plane.getAttitude(partial),opening,
+            CanopyFinish.shade(mesh,part.paneColors,local,plane.getAttitude(partial),plane.canopyProgress(partial),
                     plane.level().getSunAngle(partial),plane.level().getRainLevel(partial));
         }
         if(AircraftBulkVertices.glazing(out,entry,mesh,deferred?local:null,light,part.paneColors))return;
@@ -413,7 +415,7 @@ public final class J35AModel {
         boolean distant=smallPanes(local);
         var mechanics=plane.mechanicalPose(partial);
         for(var part:parts.glazing) {
-            if(pilotCamera&&(part.key.group.equals("canopy")||part.key.group.equals("windscreen")))continue;
+            if(pilotCamera&&CanopyFinish.movesWithLid(part.key.group))continue;
             pose.pushPose();animate(part.key.group,plane,pose,partial,mechanics);
             var out=buffers.getBuffer(AircraftRenderTypes.flightEffect(part.texture,false));
             submitGlass(part,plane,out,pose.last(),local,light,partial,true,distant);
@@ -458,7 +460,9 @@ public final class J35AModel {
 
     private static void animate(String name, J35AEntity e, PoseStack p, float partial,com.example.j35a.visual.AircraftMechanics.Pose mechanical) {
         int s = name.endsWith("starboard") ? -1 : 1;
-        if (bayHinges.containsKey(name)) {
+        if (name.startsWith("weapon_")) {
+            WeaponBayRenderer.rotateDoor(p, s, e.bayAngle(partial));
+        } else if (bayHinges.containsKey(name)) {
             float[] h = bayHinges.get(name);
             p.translate(h[0], h[1], h[2]);
             p.mulPose(new Quaternionf().rotationAxis(h[6] * LandingGearPose.doorOpen(e.gearProgress(partial)), h[3], h[4], h[5]));
@@ -483,8 +487,10 @@ public final class J35AModel {
             p.mulPose(new Quaternionf().rotationAxis(e.rudderSurface(partial) * .22f, s * .3714f, .9285f, 0));
             p.translate(-s * 1.8f, -1.4f, 6.52f);
         }
-        else if (name.equals("canopy")) pivot(p, 0, CanopyFinish.HINGE_Y, CanopyFinish.HINGE_Z,
-                CanopyFinish.SWING * e.canopyProgress(partial), 0, 0);
+        else if (CanopyFinish.movesWithLid(name)) {
+            float angle=CanopyFinish.angle(e.canopyProgress(partial));
+            if (angle!=0) pivot(p, 0, CanopyFinish.HINGE_Y, CanopyFinish.HINGE_Z,angle,0,0);
+        }
     }
     private static void pivot(PoseStack p, float x, float y, float z, float rx, float ry, float rz) {
         p.translate(x, y, z); p.mulPose(new Quaternionf().rotationXYZ(rx, ry, rz)); p.translate(-x, -y, -z);

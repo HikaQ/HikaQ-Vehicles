@@ -19,7 +19,7 @@ FILES = (
     "docs/branding/cover.png", "docs/screenshots/runway.png", "docs/screenshots/cockpit.png",
     "docs/screenshots/loop.png", "assets-source/branding/hikaq.png", "assets-source/branding/j35a.png",
     "assets-source/j35a.blend", "assets-source/model_manifest.json", "src/main/resources/" + MODEL,
-    "tools/BuildIcons.java", "tools/AircraftFinishMaps.java", "tools/CockpitKeyAtlas.java",
+    "tools/BuildIcons.java", "tools/AircraftFinishMaps.java", "tools/CockpitKeyAtlas.java", "tools/BayFinishAtlas.java",
     "tools/TouchdownMask.java", "tools/build_aircraft.py", "tools/build_flight_effect_textures.py",
     "tools/build_smoke.py", "tools/build_wing_condensation_profile.py", "tools/refresh_aircraft_paint.py",
     "tools/requirements-assets.txt", "tools/package_github.py",
@@ -28,7 +28,7 @@ REPORTS = (
     "aft_skin", "bay_seams", "canopy_fit", "cowl_junction", "fin_fit", "inlet_finish",
     "inlet_rebuild", "pilot_seat", "skin_junctions", "tail_finish", "topology_cleanup", "upper_rim",
 )
-RESOURCE_TYPES = {".fsh", ".vsh", ".json", ".png", ".mcmeta", ".mtl"}
+RESOURCE_TYPES = {".fsh", ".vsh", ".json", ".png", ".mcmeta", ".mtl", ".ogg"}
 
 
 def public_files(root: Path):
@@ -87,8 +87,34 @@ def main():
             raise ValueError("Unexpected mod ID, version or license")
         if archive.read("LICENSE_j35a") != (ROOT / "LICENSE").read_bytes():
             raise ValueError("Rebuild after updating LICENSE")
-        if archive.read(MODEL) != (ROOT / "src/main/resources" / MODEL).read_bytes():
-            raise ValueError("Rebuild after updating the game mesh")
+        resources = ROOT / "src/main/resources"
+        descriptor = (resources / "fabric.mod.json").read_text(encoding="utf-8")
+        if meta != json.loads(descriptor.replace("${version}", version)):
+            raise ValueError("Rebuild after updating fabric.mod.json")
+        # Check every shipped asset, including both localizations and the optional
+        # mixin configs. Stream the mesh instead of holding two copies in memory.
+        for name, path in public_files(ROOT):
+            if not path.is_relative_to(resources) or path.name == "fabric.mod.json":
+                continue
+            with path.open("rb") as source, archive.open(path.relative_to(resources).as_posix()) as packed:
+                while True:
+                    block = source.read(1024 * 1024)
+                    if packed.read(1024 * 1024) != block:
+                        raise ValueError(f"Rebuild after updating {name}")
+                    if not block:
+                        break
+        bank = "assets/j35a/sounds.json"
+        entries = json.loads(archive.read(bank))
+        for event in entries.values():
+            for clip in event["sounds"]:
+                archive.getinfo("assets/j35a/sounds/" + clip["name"].split(":")[1] + ".ogg")
+        zh, en = (json.loads(archive.read(f"assets/j35a/lang/{locale}.json"))
+                  for locale in ("zh_cn", "en_us"))
+        if zh.keys() != en.keys() or any(zh[k].count("%s") != en[k].count("%s") for k in zh):
+            raise ValueError("Check translation keys and placeholders in zh_cn and en_us")
+        for event in entries.values():
+            if "subtitle" in event and event["subtitle"] not in en:
+                raise ValueError(f'Missing subtitle {event["subtitle"]}')
 
     out = ROOT / "release/github/downloads"
     out.mkdir(parents=True, exist_ok=True)

@@ -15,6 +15,7 @@ public final class J35ANetworking {
     public static final int CINEMATIC_EXIT = 6;
     public static final int CYCLE_LIGHTS = 5;
     // 8, 9 and 12 are retired. Old clients must not trigger new actions with those IDs.
+    public static final int FIRE_MISSILE = 13;
 
     private J35ANetworking() {
     }
@@ -40,7 +41,8 @@ public final class J35ANetworking {
             switch (packet.action()) {
                 case TOGGLE_GEAR -> {
                     if (!aircraft.toggleGear()) {
-                        player.displayClientMessage(Component.literal("飞机仍在地面，不能收起起落架；离地后再按 G。"), true);
+                        player.displayClientMessage(Component.translatable("status.j35a.gear.ground",
+                                Component.keybind("key.j35a.gear")), true);
                         return;
                     }
                 }
@@ -50,13 +52,23 @@ public final class J35ANetworking {
                     return;
                 }
                 case TOGGLE_CANOPY -> aircraft.toggleCanopy();
-                case TOGGLE_BAY -> aircraft.toggleBay();
+                case TOGGLE_BAY -> {
+                    aircraft.toggleBay();
+                    player.displayClientMessage(aircraft.isBayOpen() ?
+                            Component.translatable("missile.j35a.bay",aircraft.missiles()) :
+                            Component.translatable("missile.j35a.shut"),true);
+                    return;
+                }
+                case FIRE_MISSILE -> {
+                    player.displayClientMessage(aircraft.requestLaunch(player),true);
+                    return;
+                }
                 case CYCLE_SMOKE -> aircraft.cycleSmoke();
                 case TOGGLE_PARKED -> aircraft.toggleParked();
                 case CYCLE_LIGHTS -> aircraft.cycleLights();
                 default -> { return; }
             }
-            player.displayClientMessage(Component.literal(statusText(aircraft, packet.action())), true);
+            player.displayClientMessage(statusText(aircraft, packet.action()), true);
         });
         ServerPlayNetworking.registerGlobalReceiver(FlightInputC2SPacket.TYPE, (packet, context) -> {
             ServerPlayer player = context.player();
@@ -77,21 +89,15 @@ public final class J35ANetworking {
         return null;
     }
 
-    private static String statusText(J35AEntity aircraft, int action) {
-        return switch (action) {
-            case TOGGLE_GEAR -> "J-35A 起落架：" + (aircraft.isGearDown() ? "放下" : "收起");
-            case TOGGLE_CANOPY -> "J-35A 舱盖：" + (aircraft.isCanopyOpen() ? "打开" : "关闭");
-            case TOGGLE_BAY -> "J-35A 弹舱：" + (aircraft.isBayOpen() ? "打开" : "关闭");
-            case CYCLE_SMOKE -> "J-35A 拉烟：" + switch (aircraft.getSmoke()) {
-                case 1 -> "红";
-                case 2 -> "黄";
-                case 3 -> "蓝";
-                default -> "关";
-            };
-            case TOGGLE_PARKED -> "J-35A 停放：" + (aircraft.isParked() ? "开" : "关");
-            case CYCLE_LIGHTS -> "J-35A 灯光：" + lightModeText(aircraft.lightMode()) + "（着陆灯仅在起落架完全放下时点亮）";
-            default -> "J-35A";
-        };
+    private static Component statusText(J35AEntity aircraft, int action) {
+        return Component.translatable(switch (action) {
+            case TOGGLE_GEAR -> aircraft.isGearDown() ? "hud.j35a.gear.extending" : "hud.j35a.gear.retracting";
+            case TOGGLE_CANOPY -> aircraft.isCanopyOpen() ? "status.j35a.canopy.open" : "status.j35a.canopy.closed";
+            case CYCLE_SMOKE -> "status.j35a.smoke." + aircraft.getSmoke();
+            case TOGGLE_PARKED -> !aircraft.isParked() ? "status.j35a.resume" :
+                    aircraft.onGround() ? "hud.j35a.parked" : "hud.j35a.hold";
+            case CYCLE_LIGHTS -> "status.j35a.lights." + aircraft.lightMode();
+            default -> "entity.j35a.j35a";
+        });
     }
-    public static String lightModeText(int mode) { return switch(mode) { case 1 -> "开启"; case 2 -> "关闭"; default -> "自动"; }; }
 }

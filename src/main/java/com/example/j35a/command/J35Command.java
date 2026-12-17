@@ -34,15 +34,26 @@ public final class J35Command {
         var planes = source.getLevel().getEntities(ModEntities.J35A,
                 a -> a.distanceToSqr(player) < 32 * 32 && a.getPassengers().isEmpty());
         var nearest = planes.stream().min(java.util.Comparator.comparingDouble(a -> a.distanceToSqr(player)));
-        if (nearest.isEmpty()) { source.sendFailure(Component.literal("32 格内没有可登机的歼-35A。")); return 0; }
+        if (nearest.isEmpty()) { source.sendFailure(Component.translatable("commands.j35a.no_aircraft")); return 0; }
         return player.startRiding(nearest.get(), true) ? 1 : 0;
     }
 
     private static int help(CommandSourceStack source) {
-        source.sendSuccess(() -> Component.literal("歼-35A　W/S 油门，")
-                .append(Component.keybind("key.j35a.nose_up")).append(" 抬头，")
-                .append(Component.keybind("key.j35a.nose_down")).append(" 低头，")
-                .append("←→ 滚转，A/D 方向舵，空格加力，G 起落架，C 舱盖，V 拉烟，H 视角，R 镜头回正，-/= 镜头远近，B 灯光，I 座舱菜单，N 按键提示，P 定点暂停，Shift 下机。"), false);
+        source.sendSuccess(() -> Component.translatable("commands.j35a.help.flight",
+                Component.keybind("key.forward"), Component.keybind("key.back"),
+                Component.keybind("key.j35a.nose_up"), Component.keybind("key.j35a.nose_down"),
+                Component.keybind("key.j35a.roll_left"), Component.keybind("key.j35a.roll_right"),
+                Component.keybind("key.left"), Component.keybind("key.right"),
+                Component.keybind("key.jump"), Component.keybind("key.j35a.gear")), false);
+        source.sendSuccess(() -> Component.translatable("commands.j35a.help.systems",
+                Component.keybind("key.j35a.canopy"), Component.keybind("key.j35a.lights"),
+                Component.keybind("key.j35a.bay"), Component.keybind("key.j35a.missile"),
+                Component.keybind("key.j35a.smoke"), Component.keybind("key.j35a.effects"),
+                Component.keybind("key.j35a.parked"), Component.keybind("key.sneak")), false);
+        source.sendSuccess(() -> Component.translatable("commands.j35a.help.view",
+                Component.keybind("key.j35a.chase_camera"), Component.keybind("key.j35a.center_camera"),
+                Component.keybind("key.j35a.zoom_out"), Component.keybind("key.j35a.zoom_in"),
+                Component.keybind("key.j35a.cabin"), Component.keybind("key.j35a.guide")), false);
         return 1;
     }
 

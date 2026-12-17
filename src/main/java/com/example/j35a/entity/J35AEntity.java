@@ -1,6 +1,7 @@
 package com.example.j35a.entity;
 
 import com.example.j35a.visual.CabinSequence;
+import com.example.j35a.registry.MissileRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -61,6 +62,13 @@ public final class J35AEntity extends Entity {
     private static final EntityDataAccessor<Byte> ANIMATION_VERSION=SynchedEntityData.defineId(J35AEntity.class,EntityDataSerializers.BYTE);
     // Append only. Old Flashback data must keep its original field IDs.
     private static final EntityDataAccessor<Integer> CABIN_PHASE=SynchedEntityData.defineId(J35AEntity.class,EntityDataSerializers.INT);
+    // Append only. Flashback recordings keep the earlier metadata indices.
+    private static final EntityDataAccessor<Integer> DOOR_STEP = SynchedEntityData.defineId(J35AEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> STORES = SynchedEntityData.defineId(J35AEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DROP_STEP = SynchedEntityData.defineId(J35AEntity.class, EntityDataSerializers.INT);
+    private int doorReceivedTick, dropReceivedTick, launchCooldown, reloadTime;
+    private UUID queuedPilot;
+    private boolean allowTerrain;
     private UUID exitingPilot;
     private float previousRecordedCanopy,receivedCanopy;
     private final Vector3f previousRecordedSurfaces=new Vector3f(),receivedSurfaces=new Vector3f();
@@ -116,6 +124,9 @@ public final class J35AEntity extends Entity {
         builder.define(LIGHT_MODE,(byte)com.example.j35a.visual.AircraftLights.AUTO);
         builder.define(ANIMATION_CANOPY,0f);builder.define(ANIMATION_SURFACES,new Vector3f());builder.define(ANIMATION_VERSION,(byte)0);
         builder.define(CABIN_PHASE,CabinSequence.READY);
+        builder.define(DOOR_STEP, 0);
+        builder.define(STORES, WeaponBay.CAPACITY);
+        builder.define(DROP_STEP, 0);
     }
 
     public void acceptPilotLook(Player pilot,float yaw,float pitch) {
@@ -146,6 +157,7 @@ public final class J35AEntity extends Entity {
 
     @Override public void tick() {
         super.tick();
+        if (!level().isClientSide && !isReplayServer()) tickWeapons();
         Vec3 beforePosition=position(),beforeVelocity=getDeltaMovement();float beforeYaw=getYRot();
         if(!level().isClientSide) {
             oldMechanicPhases.set(entityData.get(MECHANIC_PHASES));oldMechanicControls.set(entityData.get(MECHANIC_CONTROLS));
@@ -407,6 +419,8 @@ public final class J35AEntity extends Entity {
     }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
+        if (level().isClientSide && key.equals(DOOR_STEP)) doorReceivedTick=tickCount+1;
+        if (level().isClientSide && key.equals(DROP_STEP)) dropReceivedTick=tickCount+1;
         if(key.equals(PILOT_APPEARANCE)) {
             var next=com.example.j35a.visual.PilotAppearance.read(entityData.get(PILOT_APPEARANCE));
             if(level().isClientSide && !java.util.Objects.equals(pilotAppearance.id(),next.id()))resetLookOnSync=true;
@@ -586,6 +600,9 @@ public final class J35AEntity extends Entity {
         seatedPilot=pilotAppearance.id();
         setThrottle(tag.getInt("Throttle")); setGearDown(!tag.contains("GearDown") || tag.getBoolean("GearDown"));
         setCanopyOpen(tag.getBoolean("CanopyOpen")); setBayOpen(tag.getBoolean("BayOpen"));
+        entityData.set(STORES, tag.contains("Missiles") ? Math.clamp(tag.getInt("Missiles"),0,WeaponBay.CAPACITY) : WeaponBay.CAPACITY);
+        entityData.set(DOOR_STEP, tag.contains("WeaponDoor") ? Math.clamp(tag.getInt("WeaponDoor"),0,WeaponBay.OPEN_TICKS)
+                : isBayOpen() ? WeaponBay.OPEN_TICKS : 0);
         setSmoke(tag.getInt("Smoke")); setParked(!tag.contains("Parked") || tag.getBoolean("Parked"));
         if (tag.contains("QW")) setAttitude(new Quaternionf(tag.getFloat("QX"), tag.getFloat("QY"), tag.getFloat("QZ"), tag.getFloat("QW")));
         gear = oldGear = isGearDown() ? 1 : 0; canopy = oldCanopy = isCanopyOpen() ? 1 : 0;
@@ -621,6 +638,8 @@ public final class J35AEntity extends Entity {
         tag.put("RecordedPilot",pilotAppearance.tag());
         tag.putInt("Throttle", getThrottle()); tag.putBoolean("GearDown", isGearDown()); tag.putBoolean("CanopyOpen", isCanopyOpen());
         tag.putBoolean("BayOpen", isBayOpen()); tag.putInt("Smoke", getSmoke()); tag.putBoolean("Parked", isParked());
+        tag.putInt("Missiles", missiles());
+        tag.putInt("WeaponDoor", entityData.get(DOOR_STEP));
         tag.putFloat("QX", attitude.x); tag.putFloat("QY", attitude.y); tag.putFloat("QZ", attitude.z); tag.putFloat("QW", attitude.w);
         tag.putByte("MechanicsVersion",entityData.get(MECHANIC_VERSION));
         tag.putFloat("MechanicalGear",entityData.get(MECHANIC_GEAR));
@@ -660,7 +679,71 @@ public final class J35AEntity extends Entity {
     public void toggleCanopy() { setCanopyOpen(!isCanopyOpen()); }
     public boolean isBayOpen() { return entityData.get(BAY); }
     public void setBayOpen(boolean v) { entityData.set(BAY, v); }
-    public void toggleBay() { setBayOpen(!isBayOpen()); }
+    public void toggleBay() { if (queuedPilot == null) setBayOpen(!isBayOpen()); }
+    public int missiles() { return entityData.get(STORES); }
+    public int bayStep() { return entityData.get(DOOR_STEP); }
+    public int dropStep() { return entityData.get(DROP_STEP); }
+    public float bayAngle(float partial) {
+        int step = bayStep();
+        if (!level().isClientSide || level().tickRateManager().isFrozen()) return WeaponBay.angle(step);
+        float t = Mth.clamp(tickCount-doorReceivedTick+partial,0,1);
+        return WeaponBay.angle(step + (isBayOpen() ? t-1 : 1-t));
+    }
+    public float releaseHeight(float partial) {
+        int step = dropStep();
+        if (!level().isClientSide || level().tickRateManager().isFrozen()) return WeaponBay.height(step);
+        return WeaponBay.height(step - 1 + Mth.clamp(tickCount-dropReceivedTick+partial,0,1));
+    }
+
+    private boolean touchingGround() {
+        return onGround() || !level().noCollision(this,getBoundingBox().move(0,-.12,0));
+    }
+
+    public Component requestLaunch(ServerPlayer pilot) {
+        if (level().isClientSide || isReplayServer() || pilot != getFirstPassenger() || !pilot.isAlive()
+                || pilot.isSpectator() || !level().getGameRules().getBoolean(MissileRules.ENABLED))
+            return Component.translatable("missile.j35a.disabled");
+        if (isParked() || touchingGround()) return Component.translatable("missile.j35a.airborne");
+        if (missiles() == 0) return Component.translatable("missile.j35a.empty");
+        if (!isBayOpen()) return Component.translatable("missile.j35a.closed",Component.keybind("key.j35a.bay"));
+        if (entityData.get(DOOR_STEP) < WeaponBay.OPEN_TICKS) return Component.translatable("missile.j35a.opening");
+        if (queuedPilot != null || launchCooldown > 0) return Component.translatable("missile.j35a.wait");
+        queuedPilot = pilot.getUUID();
+        allowTerrain = level().getGameRules().getBoolean(MissileRules.TERRAIN);
+        return Component.translatable("missile.j35a.release");
+    }
+
+    private void tickWeapons() {
+        int step = WeaponBay.advance(entityData.get(DOOR_STEP), isBayOpen());
+        entityData.set(DOOR_STEP, step);
+        if (launchCooldown > 0) launchCooldown--;
+        if (queuedPilot != null) {
+            if (getFirstPassenger() instanceof ServerPlayer pilot && pilot.getUUID().equals(queuedPilot)
+                    && pilot.isAlive() && !pilot.isSpectator() && !isParked() && !touchingGround()
+                    && isBayOpen() && step == WeaponBay.OPEN_TICKS && missiles() > 0
+                    && level().getGameRules().getBoolean(MissileRules.ENABLED)) {
+                int drop = entityData.get(DROP_STEP);
+                if (drop < WeaponBay.DROP_TICKS) {
+                    entityData.set(DROP_STEP, drop+1);
+                    return;
+                }
+                if (MissileEntity.launch(pilot.serverLevel(), this, pilot, WeaponBay.CAPACITY - missiles(), allowTerrain)) {
+                    entityData.set(STORES, missiles()-1);
+                    launchCooldown = 10;
+                    pilot.displayClientMessage(Component.translatable("missile.j35a.fired",missiles()),true);
+                }
+            }
+            queuedPilot = null;
+            entityData.set(DROP_STEP, 0);
+        }
+        if (missiles() < WeaponBay.CAPACITY && isParked() && isGearDown() && step == 0 && touchingGround()) {
+            if (++reloadTime >= WeaponBay.RELOAD_TICKS) {
+                entityData.set(STORES, WeaponBay.CAPACITY);
+                if (getFirstPassenger() instanceof ServerPlayer pilot)
+                    pilot.displayClientMessage(Component.translatable("missile.j35a.reloaded"),true);
+            }
+        } else reloadTime = 0;
+    }
     public boolean isParked() { return entityData.get(PARKED); }
     public void setParked(boolean v) { entityData.set(PARKED, v); }
     public void toggleParked() { setParked(!isParked()); }

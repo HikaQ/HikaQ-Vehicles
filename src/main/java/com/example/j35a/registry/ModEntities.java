@@ -2,6 +2,7 @@ package com.example.j35a.registry;
 
 import com.example.j35a.J35AMod;
 import com.example.j35a.entity.J35AEntity;
+import com.example.j35a.entity.MissileEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,12 @@ public final class ModEntities {
                     .trackRangeChunks(10)
                     .trackedUpdateRate(1)
                     .build());
+
+    public static final EntityType<MissileEntity> MISSILE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE, J35AMod.id("pl15"),
+            FabricEntityTypeBuilder.<MissileEntity>create(MobCategory.MISC, MissileEntity::new)
+                    .dimensions(EntityDimensions.fixed(.20f, .20f))
+                    .disableSaving().disableSummon().trackRangeChunks(10).trackedUpdateRate(1).build());
 
     private ModEntities() {
     }

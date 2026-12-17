@@ -1,7 +1,7 @@
 """Glass crown, lower rail and slanted rear trim fitted to the supplied drawing.
 
-The filming.85 nose ahead of the windshield, planform and cockpit hinge stay
-fixed. Only the existing upper shoulder beside the aperture follows the rail.
+The filming.85 nose ahead of the windshield and planform stay fixed.
+Only the existing upper shoulder beside the aperture follows the rail.
 """
 import math
 import numpy as np

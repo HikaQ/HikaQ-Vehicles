@@ -7,14 +7,25 @@ import org.joml.Vector3fc;
 /** A soft sky reflection for the two exterior panes, evaluated per shared corner.
  * Uses the current camera and world clock only, including on replay seeks. */
 public final class CanopyFinish {
-    public static final float HINGE_Y=1.19f, HINGE_Z=3.90f, SWING=-.9f;
+    // +Z points towards the nose. The front tip stays on the deck while the
+    // entire assembly, including its inner bow and aft fairing, rotates up.
+    public static final float HINGE_Y=.65f, HINGE_Z=6.64f, SWING=(float)Math.toRadians(30);
 
     private CanopyFinish() {}
 
+    public static boolean movesWithLid(String group) {
+        return group.equals("windscreen") || group.equals("canopy");
+    }
+
+    /** Ease both stops without changing the recorded linear travel or latch timing. */
+    public static float angle(float opening) {
+        return SWING*smooth(opening);
+    }
+
     public static void shade(GlazingMesh mesh, int[] argb, Vector3fc camera, Quaternionfc attitude,
                              float opening, float sunAngle, float rain) {
-        // Undo the exact animated pane transform; the windscreen always has opening zero.
-        float inverse=-SWING*opening;
+        // Both panes use the inverse of the same hinge transform as the rim.
+        float inverse=-angle(opening);
         var eye=new Vector3f(camera).sub(0,HINGE_Y,HINGE_Z).rotateX(inverse).add(0,HINGE_Y,HINGE_Z);
         var up=attitude.transformInverse(new Vector3f(0,1,0)).rotateX(inverse);
         float sunY=(float)Math.cos(sunAngle);

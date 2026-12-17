@@ -7,4 +7,5 @@ src/**/resources/** -text whitespace=cr-at-eol
 *.jar           binary
 *.blend         binary
 *.obj           binary
+*.ogg           binary
 *.png           binary

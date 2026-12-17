@@ -8,7 +8,7 @@
   "pilot_pose_revision": "fixed-neck-seat-clearance-v70",
   "exterior_detail_revision": "wheel-bay-nozzle-v60",
   "nozzle_revision": "longitudinal-petal-crown-v83",
-  "glazing_revision": "transverse-glass-and-rim-v90",
+  "glazing_revision": "forward-hinged-complete-canopy-v146",
   "forebody_revision": "photo-guided-cheek-volume-v83",
   "inlet_revision": "continuous-bottom-inboard-corner-v96",
   "cowl_revision": "fixed-rim-local-fairing-v97",
@@ -25,7 +25,7 @@
     "exact_airframe_count_verified": false
   },
   "lights_revision": "lamp-fixtures-v61",
-  "paint_revision": "panel-tones-v104",
+  "paint_revision": "belly-door-seams-v148",
   "junction_revision": "forebody-rail-collar-v65",
   "control_detail_revision": "moving-fairing-root-clearance-v66",
   "bay_skin_revision": "preserved-door-corner-normals-v67",
@@ -64,8 +64,8 @@
   ],
   "units": "model units",
   "axes": "+Z forward, +Y up, +X port",
-  "triangles": 218900,
-  "parts": 505,
+  "triangles": 229245,
+  "parts": 512,
   "pilot_eye": [
     0,
     1.01,
@@ -73,10 +73,11 @@
   ],
   "canopy_hinge": [
     0,
-    1.19,
-    3.9
+    0.65,
+    6.64
   ],
   "gear_ground": -2.19,
   "cabin_finish_revision": "recessed-footwell-and-grip-trim-v113",
-  "surface_finish_revision": "cheek-lighting-and-recessed-reveals-v139"
+  "surface_finish_revision": "forebody-reflections-v144",
+  "weapon_bay_revision": "flush-serrated-bay-v148"
 }
