@@ -5,7 +5,8 @@
   "name": "希克的载具 | HikaQ's Vehicles",
   "icon": "assets/j35a/icon.png",
   "description": "驾驶歼-35A，体验座舱仪表、多人飞行与航展拍摄。 Fly the J-35A with working cockpit displays, multiplayer flight and airshow cameras.",
-  "license": "MIT",
+  "authors": ["HikaQ"],
+  "license": "CC-BY-NC-4.0",
   "environment": "*",
   "entrypoints": {
     "main": ["com.example.j35a.J35AMod"],

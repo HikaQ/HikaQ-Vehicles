@@ -83,7 +83,7 @@ def main():
         raise SystemExit(f"Run Gradle build first. Missing {jar.name}.")
     with ZipFile(jar) as archive:
         meta = json.loads(archive.read("fabric.mod.json"))
-        if (meta["id"], meta["version"], meta["license"]) != ("j35a", version, "MIT"):
+        if (meta["id"], meta["version"], meta["license"]) != ("j35a", version, "CC-BY-NC-4.0"):
             raise ValueError("Unexpected mod ID, version or license")
         if archive.read("LICENSE_j35a") != (ROOT / "LICENSE").read_bytes():
             raise ValueError("Rebuild after updating LICENSE")

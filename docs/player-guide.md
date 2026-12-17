@@ -37,4 +37,4 @@ Minecraft Java 1.21.1 · Fabric · filming.143
 
 ## 许可
 
-希克的载具采用 MIT 许可证。许可全文见随包的 `LICENSE` 或 JAR 内的 `LICENSE_j35a`。第三方内容的许可见 `ASSET-NOTICE.md`。
+希克的载具采用 [CC BY-NC 4.0（署名－非商业性使用）](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。允许非商业分享和改编，分享时请署名 HikaQ、附上许可链接并标明所做的修改。商业使用须另获授权。许可全文见随包的 `LICENSE` 或 JAR 内的 `LICENSE_j35a`。第三方内容的许可见 `ASSET-NOTICE.md`。

@@ -37,4 +37,4 @@ The mod ID stays `j35a` to preserve existing saves.
 
 ## License
 
-HikaQ's Vehicles is released under the MIT License. The full text is in `LICENSE` and in `LICENSE_j35a` inside the JAR. See `ASSET-NOTICE.md` for asset credits and third-party terms.
+HikaQ's Vehicles uses [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt the work for noncommercial purposes. When sharing, credit HikaQ, link to the license and indicate any changes. Commercial use requires separate permission. The full text is in `LICENSE` and in `LICENSE_j35a` inside the JAR. See `ASSET-NOTICE.md` for asset credits and third-party terms.

@@ -2,9 +2,9 @@
 
 [English](#english)
 
-自 filming.143 起，除另有标注外，HikaQ 有权授权的项目代码、文档及随附美术资源采用 [MIT 许可证](LICENSE)。分发副本或实质性部分时，请保留其中的版权声明和许可声明。
+© 2026 HikaQ。除另有标注外，本次修订中 HikaQ 有权授权的代码、文档和随附资源（包括模型和贴图）采用 [CC BY-NC 4.0](LICENSE)。分享原作或改编作品时，请署名 HikaQ，附上[许可链接](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)并标明所做的修改。商业使用须另获授权。
 
-第三方素材、依赖及工具沿用各自的许可。项目使用的 [Fabric 示例骨架](https://github.com/FabricMC/fabric-example-mod/blob/1.20/LICENSE) 原有的 CC0 声明仍然有效。旧版本的许可不因本次更新而改变。
+第三方素材、依赖及工具沿用各自的许可。项目使用的 [Fabric 示例骨架](https://github.com/FabricMC/fabric-example-mod/blob/1.20/LICENSE) 原有的 CC0 声明仍然有效。旧版保留发布时的许可，包括已按 [MIT 许可证](https://github.com/HikaQ/HikaQ-Vehicles/blob/a31fd0458d8c8152961b2b6b1b26eea1dad1955a/LICENSE) 发布的 filming.143。
 
 | 内容 | 制作 / 来源 | 交付范围 |
 |---|---|---|
@@ -29,7 +29,9 @@
 
 ## English
 
-From filming.143 onward, the [MIT License](LICENSE) covers the project code, documentation and artwork that HikaQ has the right to license, unless marked otherwise. Retain the copyright and permission notices when distributing copies or substantial portions. Previous releases keep their original terms.
+© 2026 HikaQ. Unless otherwise noted, [CC BY-NC 4.0](LICENSE) applies to the code, documentation and bundled assets, including models and textures, that HikaQ has the right to license in this revision. When sharing the work or an adaptation, credit HikaQ, link to the [license](https://creativecommons.org/licenses/by-nc/4.0/) and indicate any changes. Commercial use requires separate permission.
+
+Earlier releases retain their original terms, including the [MIT License](https://github.com/HikaQ/HikaQ-Vehicles/blob/a31fd0458d8c8152961b2b6b1b26eea1dad1955a/LICENSE) for the published filming.143 release. Third-party materials, dependencies and tools retain their own licenses.
 
 - The aircraft mesh, cockpit, pilot, animations, textures and visual effects were created for this project. The source distribution includes an editable Blender scene and asset scripts. Reference photos, drawings and news material are excluded.
 - The logo, inventory artwork and illustrated cover were created using OpenAI image generation tools. The cover is based on the mod's in-game screenshots and logo. The three screenshots in the repository show development builds filming.139, filming.140 and filming.129. Rights in the game and third-party content shown remain with their respective owners.

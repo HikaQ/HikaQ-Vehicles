@@ -1,6 +1,6 @@
 # HikaQ's Vehicles · 希克的载具
 
-[简体中文](README.md) · **English**　|　[Download latest](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) · [Player guide](docs/player-guide.en.md) · [Build from source](#build-from-source) · [MIT license](LICENSE)
+[简体中文](README.md) · **English**　|　[Download latest](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) · [Player guide](docs/player-guide.en.md) · [Build from source](#build-from-source) · [CC BY-NC 4.0 · NonCommercial](LICENSE)
 
 Fly the J-35A in Minecraft Java Edition. Watch your instruments from the pilot's seat, switch to an exterior camera, or join friends for a formation flight and film an airshow.
 
@@ -82,6 +82,6 @@ The `build` task runs the project checks. Install `build/libs/j35a-<version>.jar
 
 When filing an issue, include your Minecraft, mod, Fabric Loader and Fabric API versions, steps to reproduce, and the expected behavior. For rendering or replay issues, mention any shaders and Flashback version. Remove usernames, server addresses and tokens before sharing logs.
 
-© 2026 HikaQ. Released under the [MIT License](LICENSE). See the [asset and dependency notes](ASSET-NOTICE.md#english) for credits and third-party terms.
+© 2026 HikaQ. This repository uses [CC BY-NC 4.0](LICENSE). You may share and adapt the work for noncommercial purposes. When sharing, credit HikaQ, link to the [license](https://creativecommons.org/licenses/by-nc/4.0/) and indicate any changes. Commercial use requires separate permission. See the [asset notes](ASSET-NOTICE.md#english) for earlier releases and third-party terms.
 
 This is an unofficial Minecraft mod. It is not approved by or associated with Mojang or Microsoft.

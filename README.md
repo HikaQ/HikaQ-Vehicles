@@ -1,6 +1,6 @@
 # 希克的载具 · HikaQ's Vehicles
 
-**简体中文** · [English](README_EN.md)　|　[下载最新版](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) · [玩家指南](docs/player-guide.md) · [源码构建](#从源码构建) · [MIT 许可](LICENSE)
+**简体中文** · [English](README_EN.md)　|　[下载最新版](https://github.com/HikaQ/HikaQ-Vehicles/releases/latest) · [玩家指南](docs/player-guide.md) · [源码构建](#从源码构建) · [CC BY-NC 4.0 · 仅限非商用](LICENSE)
 
 在 Minecraft Java 版里驾驶歼-35A。坐进座舱，看仪表随飞行状态变化，也可以切到机外视角，和朋友一起飞编队、拉彩烟、拍航展。
 
@@ -82,6 +82,6 @@ chmod +x gradlew
 
 遇到问题时，请在 Issues 里写明游戏、模组、Fabric Loader 和 Fabric API 的版本，附上复现步骤和预期效果。涉及画面或回放时，请注明是否使用光影或 Flashback。分享日志前请隐去用户名、服务器地址和令牌。
 
-© 2026 HikaQ。项目采用 [MIT 许可证](LICENSE)。素材来源、第三方许可和发行范围见[资源说明](ASSET-NOTICE.md)。
+© 2026 HikaQ。本仓库采用 [CC BY-NC 4.0（署名－非商业性使用）](LICENSE)。允许非商业分享和改编。分享时请署名 HikaQ，附上[许可链接](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)并标明所做的修改。商业使用须另获授权。旧版及第三方内容的许可见[资源说明](ASSET-NOTICE.md)。
 
 本项目是独立制作的 Minecraft 模组，与 Mojang 和 Microsoft 无关联，也未获其官方认可。
