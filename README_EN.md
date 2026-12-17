@@ -1,6 +1,8 @@
 # HikaQ's Vehicles · 希克的载具
 
-[简体中文](README.md) · **English**　|　[Download mod](https://github.com/HikaQ/HikaQ-Vehicles/releases) · [Player guide](docs/player-guide.en.md) · [Build from source](#build-from-source) · [CC BY-NC 4.0 · NonCommercial](LICENSE)
+[简体中文](README.md) · **English**　|　[Download preview](https://github.com/HikaQ/HikaQ-Vehicles/releases) · [Player guide](docs/player-guide.en.md) · [Build from source](#build-from-source) · [CC BY-NC 4.0 · NonCommercial](LICENSE)
+
+> **All builds so far are previews.** There is no stable release yet. Features and controls may change. Please report any problems in [Issues](https://github.com/HikaQ/HikaQ-Vehicles/issues).
 
 Fly the J-35A in Minecraft Java Edition. Watch your instruments from the pilot's seat, switch to an exterior camera, or join friends for a formation flight and film an airshow.
 
@@ -29,7 +31,7 @@ Click any screenshot for the full image. These shots come from development build
 | [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 or newer |
 | [Fabric API](https://modrinth.com/mod/fabric-api) | A build for 1.21.1, tested with `0.116.18+1.21.1` |
 
-1. Download `HikaQ-Vehicles-*.jar` under **Assets** on the [Releases page](https://github.com/HikaQ/HikaQ-Vehicles/releases). Keep the JAR intact.
+1. On the [Releases page](https://github.com/HikaQ/HikaQ-Vehicles/releases), find the newest build marked **Pre-release**. Expand **Assets** and download `HikaQ-Vehicles-*.jar`. Do not unzip the JAR.
 2. Place the mod JAR and Fabric API JAR in your instance's `mods` folder and launch with Fabric. Remove older copies first. Releases named `j35a` share the same mod ID.
 3. For multiplayer, install the same mod version and a matching Fabric API on the server and every client. Flashback, shaders and custom maps are optional.
 

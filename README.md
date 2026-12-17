@@ -1,6 +1,8 @@
 # 希克的载具 · HikaQ's Vehicles
 
-**简体中文** · [English](README_EN.md)　|　[下载模组](https://github.com/HikaQ/HikaQ-Vehicles/releases) · [玩家指南](docs/player-guide.md) · [源码构建](#从源码构建) · [CC BY-NC 4.0 · 仅限非商用](LICENSE)
+**简体中文** · [English](README_EN.md)　|　[下载预览版](https://github.com/HikaQ/HikaQ-Vehicles/releases) · [玩家指南](docs/player-guide.md) · [源码构建](#从源码构建) · [CC BY-NC 4.0 · 仅限非商用](LICENSE)
+
+> **目前所有版本均为预览版，尚未发布正式版。** 功能和操作方式仍可能调整，欢迎在 [Issues](https://github.com/HikaQ/HikaQ-Vehicles/issues) 反馈问题。
 
 在 Minecraft Java 版里驾驶歼-35A。坐进座舱，看仪表随飞行状态变化，也可以切到机外视角，和朋友一起飞编队、拉彩烟、拍航展。
 
@@ -29,7 +31,7 @@
 | [Fabric Loader](https://fabricmc.net/use/installer/) | 0.20.1 或更高 |
 | [Fabric API](https://modrinth.com/mod/fabric-api) | 选 1.21.1 对应版本，测试使用 `0.116.18+1.21.1` |
 
-1. 在 [Releases](https://github.com/HikaQ/HikaQ-Vehicles/releases) 页面的 **Assets** 下下载 `HikaQ-Vehicles-*.jar`。安装模组只需下载这个文件，无需解压。
+1. 在 [Releases](https://github.com/HikaQ/HikaQ-Vehicles/releases) 页面找到最新的预览版（**Pre-release**），展开 **Assets**，下载 `HikaQ-Vehicles-*.jar`。安装模组只需下载这个文件，无需解压。
 2. 把模组 JAR 和 Fabric API 的 JAR 放入当前游戏实例的 `mods` 文件夹，使用 Fabric 启动。更新时请移除旧版，旧文件名 `j35a` 与新版共用同一个模组 ID。
 3. 联机时，服务器和每位玩家都要安装同版模组及对应的 Fabric API。普通游玩无需 Flashback、光影或专用地图。
 
